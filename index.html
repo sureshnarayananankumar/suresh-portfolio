@@ -1543,10 +1543,11 @@ async function ask(q){q=q.trim();if(!q||busy)return;busy=true;addMsg('u',esc(q))
 $('#askDataOps').onclick=()=>{toChat(()=>ask('Tell me about DataOps AI Assistant'))};
 $('#askDECopilot').onclick=()=>{toChat(()=>ask('Tell me about the Data Engineering Copilot'))};
 /* ---------- CodeAtlas AI feature ---------- */
+function onView(el,fn){if(!el)return;const o=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){o.disconnect();fn()}},{threshold:.2});o.observe(el)}
 (()=>{const lab=$('#caLab');if(!lab)return;
  const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
  // Tabs
- lab.querySelectorAll('.ca-tabs button').forEach(b=>b.onclick=()=>{lab.querySelectorAll('.ca-tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));lab.querySelectorAll('.ca-pane').forEach(p=>p.hidden=p.dataset.pane!==b.dataset.ca)});
+ const caSeen={};lab.querySelectorAll('.ca-tabs button').forEach(b=>b.onclick=()=>{lab.querySelectorAll('.ca-tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));lab.querySelectorAll('.ca-pane').forEach(p=>p.hidden=p.dataset.pane!==b.dataset.ca);if(!caSeen[b.dataset.ca]){caSeen[b.dataset.ca]=1;if(b.dataset.ca==='agent')$('#caPlay').click();if(b.dataset.ca==='arch')$('#gwSend').click()}});
  // Benchmark: published CI results (tests/benchmarks/results/retrieval-results.json in the codeatlas-ai repo)
  const S=[['BM25','#5ed4ff',{r5:.8696,mrr:.8095,ndcg:.8415,p95:.047}],['Vector','#ff7a59',{r5:.9783,mrr:.9212,ndcg:.9372,p95:.03}],['Hybrid (RRF)','#3fb950',{r5:1,mrr:.8986,ndcg:.9227,p95:.092}],['Hybrid + rerank','#a395ff',{r5:.9457,mrr:.9046,ndcg:.9208,p95:.114}]];
  const NOTE={r5:'Share of queries with a relevant document in the top 5. <b>Hybrid found one for every query.</b> The reranker lowered recall on this small dataset, so reranking is optional in the platform.',
@@ -2058,7 +2059,7 @@ return {askQuestion,listDocuments,DATASET:[{"id": "q01", "question": "What is a 
   const ok=q.answerable===false?r.insufficient_information:(q.answerable===true?(!r.insufficient_information&&rank>0):!r.insufficient_information);return{ok,rank}}
  function detail(id){const x=results[id];const q=DS.find(d=>d.id===id)||x&&x.q;if(!x){$('#evDetail').innerHTML=`<b>${esc(q.question)}</b>\nNot run yet.`;return}
   const r=x.r,e=r.evaluation||{};const why=q.answerable===false?(x.ok?'✓ Correctly said the documents don\'t contain the answer.':'✗ Answered a question it should have refused.'):q.answerable===true?(x.ok?`✓ Expected source found at rank ${x.rank}.`:'✗ Expected source not retrieved or answer not supported.'):'Your own question: no expected answer, shown for inspection.';
-  $('#evDetail').innerHTML=`<b>${esc(q.question)}</b>\n${esc(r.answer).slice(0,420)}\n\n${why} · attempts ${r.attempts} · groundedness ${e.groundedness_score??'–'} · sources: ${r.sources.slice(0,3).map(s=>`[${s.ref}] ${s.document_name}`).join(', ')}`}
+  $('#evDetail').innerHTML=`<b>${esc(q.question)}</b>\n${esc(r.answer.slice(0,420)).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/`([^`]+)`/g,'<code>$1</code>')}\n\n${why} · attempts ${r.attempts} · groundedness ${e.groundedness_score??'–'} · sources: ${r.sources.slice(0,3).map(s=>`[${s.ref}] ${s.document_name}`).join(', ')}`}
  function score(){const done=Object.values(results).filter(x=>x.q.answerable!==undefined);const pass=done.filter(x=>x.ok).length;
   const ans=done.filter(x=>x.q.answerable===true),hit=ans.filter(x=>x.rank>0).length,un=done.filter(x=>x.q.answerable===false),abs=un.filter(x=>x.r.insufficient_information).length,retr=done.filter(x=>x.r.attempts>1).length;
   $('#evPass').textContent=`${pass}/${DS.length}`;$('#evArc').style.strokeDashoffset=314.16*(1-pass/DS.length);
@@ -2066,6 +2067,7 @@ return {askQuestion,listDocuments,DATASET:[{"id": "q01", "question": "What is a 
  async function runOne(q){const p=$('#evp-'+q.id);p.textContent='running';p.className='ev-pill run';
   const r=await DOPS.askQuestion(q.question);await new Promise(s=>setTimeout(s,RM?0:260));const j=judge(q,r);results[q.id]={q,r,...j};
   p.textContent=q.answerable===undefined?(r.insufficient_information?'abstained':'answered'):(j.ok?'PASS':'FAIL');p.className='ev-pill '+(q.answerable===undefined?'':j.ok?'pass':'fail');score()}
+ onView($('#dataops'),()=>$('#evRun').click());
  $('#evRun').onclick=async()=>{const my=++runningId;results=Object.fromEntries(Object.entries(results).filter(([,x])=>x.q.answerable===undefined));
   DS.forEach(q=>{const p=$('#evp-'+q.id);p.textContent='queued';p.className='ev-pill'});score();const t0=performance.now();$('#evRun').disabled=true;
   for(const q of DS){if(my!==runningId)return;await runOne(q);$('#evClock').textContent=((performance.now()-t0)/1000).toFixed(1)+'s'}
@@ -2081,9 +2083,9 @@ return {askQuestion,listDocuments,DATASET:[{"id": "q01", "question": "What is a 
  const ST=['Applied','Resume Screening','HR Screening','Shortlisted','Assessment','Technical Interview','HR Interview','Final Interview','Selected','Offer Released','Offer Accepted','Hired'];
  const ROLES={'Super Admin':'Everything, including users, permissions, settings and audit logs.','HR Admin':'Requisitions, approvals, publishing, candidates, interviews, offers, onboarding and reports.','Recruiter':'Assigned vacancies and applications, interviews, notes and the pipeline.','Hiring Manager':'Assigned candidates, interview feedback and decisions.','Interviewer':'Assigned interviews and their own feedback. Read-only on the pipeline.','Candidate':'Only their own profile, applications, documents and offers.'};
  let role='Recruiter',moves=0;
- const C=[{id:1,n:'Aisha R.',j:'Backend Engineer',s:0},{id:2,n:'Karthik M.',j:'Data Engineer',s:3},{id:3,n:'Fatma A.',j:'QA Engineer',s:7},{id:4,n:'You (candidate)',j:'Frontend Engineer',s:9,me:1},{id:5,n:'Omar S.',j:'DevOps Engineer',s:5}];
+ const C=[{id:1,n:'Aisha R.',j:'Backend Engineer',s:0},{id:12,n:'Arjun D.',j:'Java Developer',s:0},{id:6,n:'Neha P.',j:'Frontend Engineer',s:1},{id:7,n:'Rahul K.',j:'Data Analyst',s:2},{id:13,n:'Noor F.',j:'QA Analyst',s:2},{id:2,n:'Karthik M.',j:'Data Engineer',s:3},{id:8,n:'Meera J.',j:'ML Engineer',s:4},{id:5,n:'Omar S.',j:'DevOps Engineer',s:5},{id:9,n:'Imran H.',j:'Backend Engineer',s:6},{id:3,n:'Fatma A.',j:'QA Engineer',s:7},{id:10,n:'Sara L.',j:'Product Designer',s:8},{id:4,n:'You (candidate)',j:'Frontend Engineer',s:9,me:1},{id:11,n:'Vikram T.',j:'Cloud Engineer',s:10},{id:14,n:'Layla M.',j:'HR Specialist',s:11}];
  const t=()=>new Date().toTimeString().slice(0,8);
- const log=(m,den)=>{$('#kbLog').insertAdjacentHTML('beforeend',`<li class="${den?'den':''}">${t()} · ${m}</li>`);if(!den){moves++;$('#kbCount').textContent=moves+' move'+(moves===1?'':'s')}};
+ const log=(m,den)=>{$('#kbLog').insertAdjacentHTML('beforeend',`<li class="${den?'den':''}">${t()} · ${m}</li>`);if(!den){moves++;$('#kbCount').textContent=moves+' move'+(moves===1?'':'s')+' by you'}};
  function canMove(c,to){const from=c.s;
   if(to===from)return'same stage';
   if(role==='Interviewer')return'Interviewers can only submit feedback on their own interviews.';
@@ -2108,7 +2110,8 @@ return {askQuestion,listDocuments,DATASET:[{"id": "q01", "question": "What is a 
   $$('#kbBoard .kb-card').forEach(el=>el.addEventListener('dragstart',e=>e.dataTransfer.setData('text/plain',el.dataset.c)));
   $$('#kbBoard .kb-col').forEach(col=>{col.addEventListener('dragover',e=>{e.preventDefault();col.classList.add('over')});col.addEventListener('dragleave',()=>col.classList.remove('over'));
    col.addEventListener('drop',e=>{e.preventDefault();col.classList.remove('over');const c=C.find(x=>x.id==e.dataTransfer.getData('text/plain'));if(c)move(c,+col.dataset.s)})})}
- render();log('Signed in as Recruiter. Drag a card or use its → button.',0);moves=0;$('#kbCount').textContent='0 moves';
+ render();[['09:02','Recruiter moved Imran H.: HR Screening → Shortlisted'],['09:14','Hiring Manager moved Sara L.: Final Interview → Selected'],['09:21','Candidate moved Vikram T.: Offer Released → Offer Accepted'],['09:22','DENIED Recruiter: Layla M. Offer Released → Hired. Nobody is hired before they accept the offer.',1],['09:30','HR Admin moved Layla M.: Offer Accepted → Hired']].forEach(([tm,m,d])=>$('#kbLog').insertAdjacentHTML('beforeend',`<li class="${d?'den':''}">${tm}:00 · ${m}</li>`));
+ log('Signed in as Recruiter. Drag a card or use its → button.',0);moves=0;$('#kbCount').textContent='0 moves · sample history below';
 })();
 
 /* ---------- AssessHub: timed mini assessment ---------- */
@@ -2118,7 +2121,7 @@ return {askQuestion,listDocuments,DATASET:[{"id": "q01", "question": "What is a 
   {t:'single',q:'3. True or false: switching tabs during a test proves someone cheated.',o:['True','False'],a:[1]}];
  const DUR=60;let end=0,tick=null,events=0,awayAt=0,ans=Q.map(()=>new Set()),saveT=null,running=false;
  const tl=m=>$('#exTl').insertAdjacentHTML('beforeend',`<li>${new Date().toTimeString().slice(0,8)} · ${m}</li>`);
- const ph=()=>{$('#exQs').innerHTML='<div class="ex-ph">Press Start. The deadline is fixed the moment you begin, so pausing or refreshing won\'t give you extra time.</div>'};ph();
+ const ph=()=>{draw(false);$$('#exQs input').forEach(i=>i.disabled=true);$('#exQs').insertAdjacentHTML('afterbegin','<div class="ex-ph" style="padding-top:0">🔒 Locked until you press Start. The deadline is fixed the moment you begin, so pausing or refreshing won\'t give you extra time.</div>')};
  function draw(review){$('#exQs').innerHTML=Q.map((q,i)=>`<fieldset><legend>${q.q}</legend>${q.o.map((o,j)=>{const ch=ans[i].has(j),right=q.a.includes(j);
    const cls=review?(right?'right':ch?'wrong':''):'';return`<label class="${cls}"><input type="${q.t==='multi'?'checkbox':'radio'}" name="exq${i}" data-q="${i}" data-o="${j}" ${ch?'checked':''} ${review?'disabled':''}/> ${o}</label>`}).join('')}</fieldset>`).join('');
   if(!review)$$('#exQs input').forEach(inp=>inp.onchange=()=>{const i=+inp.dataset.q,j=+inp.dataset.o;if(Q[i].t!=='multi')ans[i].clear();inp.checked?ans[i].add(j):ans[i].delete(j);
@@ -2135,7 +2138,7 @@ return {askQuestion,listDocuments,DATASET:[{"id": "q01", "question": "What is a 
   tl(auto?'time up · auto-submitted with saved answers':'submitted');tl(`auto-graded: ${sc}/3 · ${events} focus event${events===1?'':'s'} attached for the reviewer`);
   $('#exQs').insertAdjacentHTML('afterbegin',`<div class="ex-result ${sc>=2?'pass':'fail'}">${sc>=2?'Passed':'Not passed'} · ${sc}/3</div>`);
   $('#exStart').disabled=false;$('#exStart').textContent='↺ Retake';$('#exSubmit').disabled=true;$('#exSave').textContent='result released'}
- $('#exStart').onclick=start;$('#exSubmit').onclick=()=>submit(false);
+ ph();$('#exStart').onclick=start;$('#exSubmit').onclick=()=>submit(false);
 })();
 
 /* ---------- Portfolio Copilot: live X-ray of this page ---------- */
@@ -2279,6 +2282,7 @@ function initCaseDemos(){
   $$('#ctRoute button').forEach(b=>b.onclick=()=>{const d=DOCS[+b.dataset.i],w=d[1].toLowerCase().match(/[a-z0-9]+/g)||[];
    const sc=Q.map(([q,k])=>[q,w.filter(x=>k.includes(x)).length]).sort((a,c)=>c[1]-a[1]);const tot=sc.reduce((s,x)=>s+x[1],0),conf=tot?sc[0][1]/tot:0;
    const man=!sc[0][1]||conf<.6;b.classList.add(man?'man':'done');b.querySelector('small').innerHTML=man?'→ <b>manual review</b> · not confident enough to auto-route':`→ <b>${sc[0][0]}</b> · confidence ${(conf*100).toFixed(0)}%`});}
+ if($('#ctRun')){$('#ctRun').click();$$('#ctRoute button').forEach(b=>b.click())}
  /* NSS: bilingual wizard feeding a live dashboard */
  if($('#nsForm')){
   const T={en:{t:'Apply for a subsidy',s:['Applicant','Subsidy','Review'],name:'Full name',type:'Applicant type',ind:'Individual',biz:'Business',cat:'Category',amt:'Amount requested (OMR)',next:'Next',back:'Back',submit:'Submit',ok:'Application submitted',lang:'العربية',
