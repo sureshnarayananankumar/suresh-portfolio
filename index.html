@@ -593,6 +593,61 @@ input[type=range]{width:100%;accent-color:var(--acc);margin-top:6px}
 @media(min-width:1121px){.nlinks a{padding:7px 8px;font-size:13.5px}}
 @media(min-width:1121px) and (max-width:1240px){.nlinks a{padding:7px 5px;font-size:12.5px}}
 @media(min-width:1441px){.nlinks a{padding:7px 6px;font-size:13px}}
+/* CodeAtlas AI feature */
+.ca-live{display:inline-flex;align-items:center;gap:6px;font:600 10px var(--mono);padding:3px 8px;border-radius:6px;border:1px solid color-mix(in srgb,#3fb950 55%,transparent);color:#3fb950;vertical-align:3px;text-transform:uppercase;letter-spacing:.06em}
+.ca-live i{width:7px;height:7px;border-radius:50%;background:#3fb950;animation:caPulse 1.6s ease-in-out infinite}
+@keyframes caPulse{50%{opacity:.25}}
+.ca-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.ca-stats div{border:1px solid var(--line2);background:var(--panel2);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column}
+.ca-stats b{font:700 22px var(--sans);color:var(--acc-ink);line-height:1.1}
+.ca-stats span{font:11px var(--mono);color:var(--muted)}
+.ca{display:flex;flex-direction:column;gap:12px;min-width:0}
+.ca-tabs{display:flex;gap:6px;padding:4px;border:1px solid var(--line2);border-radius:12px;background:var(--panel2)}
+.ca-tabs button{flex:1;border:0;background:none;padding:9px 8px;border-radius:9px;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;transition:background .2s,color .2s}
+.ca-tabs button[aria-selected="true"]{background:var(--panel);color:var(--text);box-shadow:0 1px 0 var(--line2),0 0 0 1px var(--line2)}
+.ca-pane{border:1px solid var(--line2);border-radius:14px;background:var(--panel2);padding:16px;min-height:318px;animation:caIn .35s ease}
+@keyframes caIn{from{opacity:0;transform:translateY(6px)}}
+.ca-metrics{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.ca-metrics button{font:600 12px var(--mono);padding:6px 10px;border-radius:8px;border:1px solid var(--line2);background:var(--panel);color:var(--muted);cursor:pointer}
+.ca-metrics button.on{background:var(--acc);border-color:var(--acc);color:#0b0b0c}
+.ca-bars{display:flex;flex-direction:column;gap:12px}
+.ca-bar{display:grid;grid-template-columns:118px 1fr 64px;align-items:center;gap:10px;font-size:13px}
+.ca-bar .nm{font-weight:600}
+.ca-bar .tr{height:14px;border-radius:8px;background:var(--line);overflow:hidden}
+.ca-bar .fl{height:100%;width:0;border-radius:8px;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.ca-bar .vl{font:700 13px var(--mono);text-align:right}
+.ca-bar.best .nm::after{content:"best";margin-left:6px;font:600 9.5px var(--mono);padding:2px 5px;border-radius:5px;background:var(--acc);color:#0b0b0c;vertical-align:1px}
+.ca-note{margin-top:14px;font-size:12.5px;color:var(--muted);line-height:1.5}
+.ca-runh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.ca-runh small{display:block;font:11px var(--mono);color:var(--muted)}
+.ca-st{font:700 10.5px var(--mono);text-transform:uppercase;letter-spacing:.05em;padding:4px 8px;border-radius:7px;border:1px solid var(--line2);color:var(--muted);white-space:nowrap}
+.ca-st.run{color:#e3b341;border-color:#e3b341}.ca-st.wait{color:var(--coral);border-color:var(--coral)}.ca-st.ok{color:#3fb950;border-color:#3fb950}.ca-st.no{color:var(--coral);border-color:var(--coral)}
+.ca-meter{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:12px 0;font:12px var(--mono);color:var(--muted)}
+.ca-meter b{color:var(--text)}
+.ca-meter .btn{margin-left:auto}
+.ca-trace{list-style:none;display:flex;flex-direction:column;gap:6px;max-height:228px;overflow:auto;padding-right:4px}
+.bd .ca-trace li::before{content:none}
+.bd .ca-trace li{display:grid;grid-template-columns:52px 1fr;gap:8px;font-size:12.5px;color:var(--text);padding:7px 9px;border-radius:9px;border:1px solid var(--line);background:var(--panel);animation:caIn .3s ease}
+.bd .ca-trace li.ca-empty{display:block;color:var(--muted);border-style:dashed}
+.ca-trace .ts{font:11px var(--mono);color:var(--dim)}
+.ca-trace .ev{font:700 10.5px var(--mono);letter-spacing:.03em;margin-right:6px}
+.ca-trace .ag{font:11px var(--mono);color:var(--muted);margin-right:6px}
+.ev.t-run{color:var(--sky)}.ev.t-llm{color:var(--vio)}.ev.t-tool{color:var(--acc-ink)}.ev.t-warn{color:#e3b341}.ev.t-appr{color:var(--coral)}.ev.t-ok{color:#3fb950}
+.ca-appr{margin-top:10px;border:1px solid var(--coral);border-radius:12px;padding:12px;background:color-mix(in srgb,var(--coral) 8%,var(--panel));animation:caIn .3s ease;font-size:13px}
+.ca-appr pre{margin:8px 0;font:11.5px/1.5 var(--mono);white-space:pre-wrap;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.ca-ab{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.ca-ab small{font-size:11px;color:var(--muted)}
+.ca-arch{display:flex;flex-direction:column;gap:8px}
+.ca-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.ca-lbl{font:10.5px var(--mono);color:var(--dim);width:66px;text-transform:uppercase}
+.ca-row button{font:600 12px var(--sans);padding:8px 10px;border-radius:9px;border:1px solid var(--line2);background:var(--panel);color:var(--text);cursor:pointer;transition:transform .15s,border-color .2s}
+.ca-row button:hover{transform:translateY(-1px);border-color:var(--vio)}
+.ca-row button.on{border-color:var(--acc);box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 35%,transparent)}
+.ca-down{font:10.5px var(--mono);color:var(--dim);padding-left:72px}
+.ca-desc{margin-top:14px;font-size:13px;line-height:1.55;border-left:3px solid var(--acc);padding:4px 0 4px 12px;min-height:84px}
+.ca-desc b{display:block;margin-bottom:2px}
+@media(max-width:700px){.ca-stats{grid-template-columns:repeat(2,1fr)}.ca-bar{grid-template-columns:92px 1fr 56px}.ca-lbl{width:100%}.ca-down{padding-left:0}.ca-meter .btn{margin-left:0}}
+@media(prefers-reduced-motion:reduce){.ca-live i,.ca-pane,.ca-trace li,.ca-appr{animation:none}.ca-bar .fl{transition:none}}
 </style>
 </head>
 <body>
@@ -926,6 +981,58 @@ input[type=range]{width:100%;accent-color:var(--acc);margin-top:6px}
   <div class="wrap">
     <div class="sh"><div><div class="idx">09 · side builds</div><h2 class="t">Built for <span class="it">fun &amp; depth.</span></h2></div></div>
     <div class="builds">
+      <div class="panel glow bd feat rv ca-feat" id="codeatlas">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div class="tp"><span>PERSONAL · ENTERPRISE AI · LIVE DEMO</span><span>open source</span></div>
+          <h4 style="font-size:28px">CodeAtlas AI <span class="new">NEW</span> <span class="ca-live"><i></i>live</span></h4>
+          <p>An enterprise AI engineering platform in <b style="color:var(--text)">Java 21 + Spring Boot 4</b> with an <b style="color:var(--text)">Angular 22</b> front end. Hybrid retrieval returns answers with validated citations, a supervisor runs <b style="color:var(--text)">8 agents</b> under budgets, and anything with a side effect waits for a <b style="color:var(--text)">human to approve it</b>.</p>
+          <div class="flow"><span>Question</span><b>→</b><span class="ai">BM25 + pgvector</span><b>→</b><span class="ai">RRF fusion</span><b>→</b><span class="ai">Rerank</span><b>→</b><span class="ai">Gemini</span><b>→</b><span>Cited answer</span></div>
+          <div class="chips"><b class="chip">Java 21</b><b class="chip">Spring Boot 4.2</b><b class="chip">Spring AI</b><b class="chip">Angular 22</b><b class="chip">PostgreSQL + pgvector</b><b class="chip">Gemini</b><b class="chip">MCP</b><b class="chip">Testcontainers</b><b class="chip">Docker</b></div>
+          <div class="ca-stats"><div><b data-count="92">0</b><span>tests in CI</span></div><div><b data-count="8">0</b><span>agents</span></div><div><b data-count="6">0</b><span>AI providers</span></div><div><b data-count="6">0</b><span>MCP tools</span></div></div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:4px"><a class="btn sm pri" href="https://sureshnarayananankumar.github.io/codeatlas-ai/" target="_blank" rel="noopener">▶ Try it live ↗</a><a class="btn sm" href="https://github.com/sureshnarayananankumar/codeatlas-ai" target="_blank" rel="noopener">View code ↗</a><button class="btn sm" id="askCodeAtlas">Ask copilot about it</button></div>
+        </div>
+        <div class="ca" id="caLab">
+          <div class="ca-tabs" role="tablist" aria-label="CodeAtlas explorer">
+            <button role="tab" aria-selected="true" data-ca="bench">📊 Benchmark</button>
+            <button role="tab" aria-selected="false" data-ca="agent">🤖 Agent replay</button>
+            <button role="tab" aria-selected="false" data-ca="arch">🧭 Architecture</button>
+          </div>
+          <div class="ca-pane" data-pane="bench" role="tabpanel">
+            <div class="ca-metrics" role="group" aria-label="Metric">
+              <button class="on" data-m="r5">Recall@5</button><button data-m="mrr">MRR</button><button data-m="ndcg">nDCG@10</button><button data-m="p95">P95 latency</button>
+            </div>
+            <div class="ca-bars" id="caBars"></div>
+            <p class="ca-note" id="caNote"></p>
+          </div>
+          <div class="ca-pane" data-pane="agent" role="tabpanel" hidden>
+            <div class="ca-runh">
+              <div><b>GitHub issue triage</b><small>run be0150a7 · issue #5 · gemini-3.5-flash-lite</small></div>
+              <span class="ca-st" id="caSt">ready</span>
+            </div>
+            <div class="ca-meter"><span>⏱ <b id="caT">0.0</b>s</span><span>🔧 <b id="caTools">0</b> tool calls</span><span>🪙 <b id="caTok">0</b> tokens</span><button class="btn sm pri" id="caPlay">▶ Replay run</button></div>
+            <ol class="ca-trace" id="caTrace" aria-live="polite"><li class="ca-empty">Press <b>Replay run</b> to watch a real agent run from the live deployment, step by step. You decide the approval.</li></ol>
+            <div class="ca-appr" id="caAppr" hidden>
+              <div><b>✋ Approval required</b> · issue_triage → <code>post_issue_comment</code></div>
+              <pre>### Triage Summary for Issue #5
+- **Title:** Rollback returns 500 error for single-release services
+- **Type:** Bug
+- **Severity:** High
+- **Suggested Labels:** `bug` …</pre>
+              <div class="ca-ab"><button class="btn sm pri" id="caOk">✓ Approve</button><button class="btn sm" id="caNo">✕ Reject</button><small>Demo: approvals are simulated and audited, nothing is posted to GitHub.</small></div>
+            </div>
+          </div>
+          <div class="ca-pane" data-pane="arch" role="tabpanel" hidden>
+            <div class="ca-arch">
+              <div class="ca-row"><span class="ca-lbl">clients</span><button data-n="ui">Angular 22 UI</button><button data-n="cli">Developer CLI</button><button data-n="mcp">MCP server</button></div>
+              <div class="ca-down">↓ REST · SSE · JSON-RPC ↓</div>
+              <div class="ca-row"><span class="ca-lbl">platform</span><button data-n="api" class="on">Spring Boot API</button><button data-n="gw">Model gateway</button><button data-n="rag">RAG engine</button><button data-n="ag">Agent runtime</button></div>
+              <div class="ca-down">↓ JDBC · HTTPS ↓</div>
+              <div class="ca-row"><span class="ca-lbl">data · AI</span><button data-n="pg">PostgreSQL + pgvector</button><button data-n="llm">Gemini + 5 more</button><button data-n="gh">GitHub (read-only)</button></div>
+            </div>
+            <div class="ca-desc" id="caDesc" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
       <div class="panel glow bd feat rv">
         <div style="display:flex;flex-direction:column;gap:12px">
           <div class="tp"><span>PERSONAL · AGENTIC AI · LIVE DEMO</span><span>open source</span></div>
@@ -1165,7 +1272,8 @@ const KB=[
  {id:'X2',src:'DataOps AI Assistant',t:'DataOps AI Assistant (personal, open source): upload dbt, Snowflake, SQL and pipeline-runbook docs (PDF, TXT, Markdown, SQL) and ask questions. Ingestion: text extraction → chunking → embeddings → ChromaDB. A LangGraph agent (query understanding → retrieval → generation → LLM-as-judge evaluation → final response) retries once with an improved query and more context when an answer is not grounded, cites document, page, chunk and match score, and says "I don\'t know" instead of guessing. Includes an offline evaluation suite (retrieval hit rate, groundedness), a FastAPI backend, a React dashboard, and Google Gemini or OpenAI as the LLM. A live demo runs in the browser with the sample documents preloaded: sureshnarayananankumar.github.io/dataops-ai-assistant',k:'dataops data ops assistant dbt snowflake sql pipeline runbook chromadb chroma fastapi react gemini openai langgraph rag citations groundedness retry hallucination evaluation personal project github docs documentation'},
  {id:'F1',src:'Front-end AI',t:'Suresh is a Generative AI Engineer and AI Angular and React developer: he builds the interfaces that put LLMs in front of users, including streaming answers, citations, agent traces, guardrail checklists and human-approval flows. Angular (v9 to v22, Signals, SSR, RxJS, standalone components, route guards, HTTP interceptors): led the RABT Next.js to Angular 22 SSR migration in 1 week (12 routes, 47 standalone components, Lighthouse 65 to 90+), built JSRS Angular modules with English and Arabic RTL layouts, and built the Angular 19 UI of the AI-Powered Data Engineering Copilot. React (Redux, hooks, Vite): JSRS supplier dashboards and the React dashboard of the DataOps AI Assistant. Testing with Vitest, Jasmine, Karma and AI-assisted Playwright E2E.',k:'angular react frontend front-end front end ui ux developer ai developer signals ssr rxjs redux vite hooks typescript components streaming chat interface citations interceptor guard rtl web'},
  {id:'X3',src:'Data Engineering Copilot',t:'AI-Powered Data Engineering Copilot (personal, open source, live demo): an agentic GenAI assistant for data engineers. A LangGraph router sends each question to one of five specialist agents: SQL (plain English to Snowflake SQL from schema metadata), Docs RAG (answers only from approved runbooks with file and section citations, and refuses to guess), dbt (materialization, lineage and tests from manifest.json), Data quality (read-only null and duplicate checks) and Pipeline (Airflow log triage: DAG, task, evidence and likely cause). Every SQL statement passes a sqlglot guard (single read-only statement, known tables, schema allowlist, enforced row limit) and runs only when the user presses Run; Airflow retries need human approval. Built with Angular 19 (signals, agent trace, guardrail checklist, charts, themes), FastAPI, LangGraph, OpenAI, Snowflake, dbt, Docker and GitHub Actions, with 33 pytest and 8 Angular tests. The live demo runs in the browser on synthetic data: sureshnarayananankumar.github.io/ai-powered-data-engineering-copilot',k:'data engineering copilot agentic agent agents langgraph router sql snowflake sqlglot guard guardrails dbt lineage data quality airflow pipeline incident rag angular fastapi openai live demo human approval personal project github new latest ai powered ai-powered engineer engineering de copilot project agentic genai'},
- {id:'X1',src:'Side builds',t:'Personal projects: AI-Powered Data Engineering Copilot (Angular 19, FastAPI, LangGraph; five specialist agents with SQL guardrails and a live demo), DataOps AI Assistant (agentic RAG with LLM-as-judge and a live demo), HR ATS (React, NestJS, Prisma, MySQL, Redis; 12-stage hiring pipeline, 70 permissions, MFA) and AssessHub (Java 21, Spring Boot, React 18; timed assessments with auto-grading, 55 JUnit + 19 Vitest tests).',k:'personal side project projects github hr ats assesshub nestjs prisma open source angular copilot dataops live demo'}
+ {id:'X4',src:'CodeAtlas AI',t:'CodeAtlas AI (personal, open source, live demo): an enterprise AI engineering platform built with Java 21, Spring Boot 4.2, Spring Security, Spring Data JPA, Spring AI and an Angular 22 (Signals) front end, on PostgreSQL with pgvector. A universal model gateway puts Gemini, OpenAI, Claude, OpenRouter, AWS Bedrock and Ollama behind one API with retry, fallback, streaming, structured output, tool calling and token and cost tracking; keys are AES-256-GCM encrypted and never reach the browser. Advanced RAG: prompt-injection screening and secret redaction at ingest, BM25 plus pgvector HNSW search fused with reciprocal rank fusion, reranking, context compression and validated citations. A CI benchmark on 46 labelled queries compares BM25, vector, hybrid and hybrid plus rerank: hybrid reached Recall@5 1.00 and vector the best nDCG@10 (0.937), while reranking lowered recall to 0.95, so it is optional. Eight agents (supervisor, issue triage, repository analysis, code review, security review, test generation, documentation, RAG knowledge) run with tool allow-lists, budgets, retries, deterministic fallback and a live SSE trace; side effects such as posting a GitHub comment need human approval. Also a Java MCP server (STDIO and Streamable HTTP, 6 tools), a developer CLI, JWT and RBAC, multi-tenancy, rate limiting and audit logs. 92 tests (JUnit, Mockito, Testcontainers, Vitest, Playwright) in GitHub Actions. Deployed on Render, Neon and GitHub Pages with Gemini and a one-click restricted demo account.',k:'codeatlas code atlas spring boot java 21 angular 22 pgvector postgres hybrid search bm25 rerank reciprocal rank fusion mcp model context protocol agents supervisor approval human in the loop gateway gemini bedrock openai claude ollama benchmark evaluation recall ndcg testcontainers enterprise platform live demo'},
+ {id:'X1',src:'Side builds',t:'Personal projects: CodeAtlas AI (Java 21, Spring Boot 4, Angular 22, pgvector; hybrid RAG, 8 supervised agents with human approval, MCP server and a CI retrieval benchmark, with a live demo), AI-Powered Data Engineering Copilot (Angular 19, FastAPI, LangGraph; five specialist agents with SQL guardrails and a live demo), DataOps AI Assistant (agentic RAG with LLM-as-judge and a live demo), HR ATS (React, NestJS, Prisma, MySQL, Redis; 12-stage hiring pipeline, 70 permissions, MFA) and AssessHub (Java 21, Spring Boot, React 18; timed assessments with auto-grading, 55 JUnit + 19 Vitest tests).',k:'personal side project projects github hr ats assesshub nestjs prisma open source angular copilot dataops live demo'}
 ];
 const SYN={exp:'experience',yrs:'years',yoe:'experience years',genai:'llm rag agent',ai:'llm agent rag',llms:'llm',agents:'agent',search:'search retrieval',vector:'vector embeddings',db:'database mysql mongodb',frontend:'frontend angular react ui',backend:'backend api node',test:'testing',tests:'testing',salary:'salary',ctc:'salary',notice:'notice immediate',why:'summary',hire:'summary contact',strength:'summary',strengths:'summary',fine:'lora finetune',tuning:'finetune',cloud:'aws cloud',projects:'project',biggest:'challenge',difficult:'challenge',js:'javascript angular react node'};
 const STOP=new Set('the a an is are was were do does did you your have has had what which how in on of for to and or with me i my about tell can could please any be at by it this that from as did work worked working use used using know knowledge familiar hands skill skills'.split(' '));
@@ -1178,7 +1286,7 @@ function retrieve(q,k=3){const qt=[...new Set(tok(q))];
 /* ---------- copilot ---------- */
 const STEPS=[['Understand','parse & expand query'],['Retrieve','keyword + synonym search'],['Rerank','IDF scoring, top-3'],['Generate','grounded answer'],['Guardrail','cite sources only']];
 $('#steps').innerHTML=STEPS.map((s,i)=>`<div class="step" id="st${i}"><i>${i+1}</i><span>${s[0]}</span><small>${s[1]}</small></div>`).join('');
-const STARTERS=['Give me a 30-second intro','How many years of experience?','What did you build with LangGraph?','Explain your RAG pipeline','How do you evaluate LLMs?','Biggest AI challenge you solved?','Tell me about DataOps AI Assistant','Tell me about the Data Engineering Copilot','Are you an Angular or React developer?','Notice period & location?'];
+const STARTERS=['Give me a 30-second intro','How many years of experience?','What did you build with LangGraph?','Explain your RAG pipeline','How do you evaluate LLMs?','Biggest AI challenge you solved?','Tell me about DataOps AI Assistant','Tell me about the Data Engineering Copilot','Tell me about CodeAtlas AI','Are you an Angular or React developer?','Notice period & location?'];
 $('#starters').innerHTML=STARTERS.map(s=>`<button>${s}</button>`).join('');
 $$('#starters button').forEach(b=>b.onclick=()=>ask(b.textContent));
 const msgs=$('#msgs');
@@ -1191,9 +1299,10 @@ const INTENTS=[
  [/salary|ctc|compensation|package|pay\b/i,()=>({a:'I\'d prefer to discuss compensation on a call, once I understand the role and its scope. You can reach me at <b>sureshnarayanan122@gmail.com</b> or <b>+91 82200 36016</b>.',ids:['P5'],f:['Notice period & location?','Give me a 30-second intro']})],
  [/how many years|years of exp|experience\?|total exp|\byoe\b|how long/i,()=>({a:'<b>3.5 years</b> of professional experience at Business Gateways International (Jun 2023 – present: Intern, then Software Engineer from Dec 2023). Before that I spent <b>1 year part-time</b> as a Full Stack Engineer at NoviTech R&D (May 2022 – Jun 2023).',ids:['P1','P2'],f:['What did you build with LangGraph?','Explain your RAG pipeline']})],
  [/notice|join|availab|relocat|location|where.*(based|live)|remote/i,()=>({a:'I\'m an <b>immediate joiner</b>. I\'m based in <b>Chennai</b> and <b>open to relocating</b> (Bangalore, Hyderabad, Pune and others), or to hybrid/remote roles.',ids:['P3'],f:['Give me a 30-second intro','How can I contact you?']})],
+ [/code ?atlas/i,()=>({a:'<b>CodeAtlas AI</b> is my enterprise AI engineering platform in <b>Java 21 + Spring Boot 4</b> with an <b>Angular 22</b> front end. Questions go through <b>hybrid retrieval</b> (BM25 + pgvector, fused with RRF, then reranked) and come back with validated citations. A supervisor runs <b>8 agents</b> under budgets, and side effects like posting a GitHub comment wait for <b>human approval</b>. A model gateway covers Gemini, OpenAI, Claude, OpenRouter, Bedrock and Ollama with retry and fallback. In the CI benchmark, hybrid search reached <b>Recall@5 = 1.00</b>. It has a Java MCP server, a CLI and <b>92 tests</b>, and it\'s live: <a href="https://sureshnarayananankumar.github.io/codeatlas-ai/" target="_blank" rel="noopener">try the one-click demo ↗</a>.',ids:['X4'],f:['Explain your RAG pipeline','How do you evaluate LLMs?','What did you build with LangGraph?']})],
  [/hi\b|hello|hey/i,()=>({a:'Hello! Ask me about Suresh\'s experience, AI projects, tech stack or availability.',ids:[],f:STARTERS.slice(0,3)})],
 ];
-const FUPS={R1:['How do you evaluate LLMs?','Explain your RAG pipeline'],R2:['How did you improve retrieval?','How do you evaluate LLMs?'],R3:['How do you evaluate LLMs?','Which models have you used?'],R4:['Biggest AI challenge you solved?','What did you build with LangGraph?'],J1:['How do you classify documents?','Which models have you used?'],J3:['Did you fine-tune models?','How do you evaluate LLMs?'],J6:['What backend APIs did you build?'],R6:['Tell me about your frontend work'],P6:['How do you evaluate LLMs?','Explain your RAG pipeline'],X2:['How do you evaluate LLMs?','What did you build with LangGraph?']};
+const FUPS={R1:['How do you evaluate LLMs?','Explain your RAG pipeline'],R2:['How did you improve retrieval?','How do you evaluate LLMs?'],R3:['How do you evaluate LLMs?','Which models have you used?'],R4:['Biggest AI challenge you solved?','What did you build with LangGraph?'],J1:['How do you classify documents?','Which models have you used?'],J3:['Did you fine-tune models?','How do you evaluate LLMs?'],J6:['What backend APIs did you build?'],R6:['Tell me about your frontend work'],P6:['How do you evaluate LLMs?','Explain your RAG pipeline'],X2:['How do you evaluate LLMs?','What did you build with LangGraph?'],X4:['Explain your RAG pipeline','How do you evaluate LLMs?']};
 let busy=false;
 async function ask(q){q=q.trim();if(!q||busy)return;busy=true;addMsg('u',esc(q));const th=addMsg('a','<span class="typing"><i></i><i></i><i></i></span>');
   const set=(i,c)=>{$$('.step').forEach((s,j)=>{s.classList.toggle('run',j===i);s.classList.toggle('done',j<i||c)})};
@@ -1221,6 +1330,60 @@ async function ask(q){q=q.trim();if(!q||busy)return;busy=true;addMsg('u',esc(q))
   msgs.scrollTop=msgs.scrollHeight;setTimeout(()=>$$('.step').forEach(s=>s.classList.remove('run','done')),2500);busy=false}
 $('#askDataOps').onclick=()=>{toChat(()=>ask('Tell me about DataOps AI Assistant'))};
 $('#askDECopilot').onclick=()=>{toChat(()=>ask('Tell me about the Data Engineering Copilot'))};
+/* ---------- CodeAtlas AI feature ---------- */
+(()=>{const lab=$('#caLab');if(!lab)return;
+ const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ // Tabs
+ lab.querySelectorAll('.ca-tabs button').forEach(b=>b.onclick=()=>{lab.querySelectorAll('.ca-tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));lab.querySelectorAll('.ca-pane').forEach(p=>p.hidden=p.dataset.pane!==b.dataset.ca)});
+ // Benchmark: published CI results (tests/benchmarks/results/retrieval-results.json in the codeatlas-ai repo)
+ const S=[['BM25','#5ed4ff',{r5:.8696,mrr:.8095,ndcg:.8415,p95:.047}],['Vector','#ff7a59',{r5:.9783,mrr:.9212,ndcg:.9372,p95:.03}],['Hybrid (RRF)','#3fb950',{r5:1,mrr:.8986,ndcg:.9227,p95:.092}],['Hybrid + rerank','#a395ff',{r5:.9457,mrr:.9046,ndcg:.9208,p95:.114}]];
+ const NOTE={r5:'Share of queries with a relevant document in the top 5. <b>Hybrid found one for every query.</b> The reranker lowered recall on this small dataset, so reranking is optional in the platform.',
+  mrr:'Mean reciprocal rank: how high the first relevant document lands. Vector search ranks best here.',
+  ndcg:'nDCG@10 rewards putting all relevant documents near the top. Vector leads, hybrid is close behind.',
+  p95:'95th-percentile in-process retrieval latency in milliseconds (lower is better). Embedding and reranking inference are measured separately.'};
+ const bars=$('#caBars');
+ bars.innerHTML=S.map(s=>`<div class="ca-bar"><span class="nm">${s[0]}</span><div class="tr"><div class="fl" style="background:${s[1]}"></div></div><span class="vl">–</span></div>`).join('');
+ function show(m){const v=S.map(s=>s[2][m]),lower=m==='p95',max=Math.max(...v),best=lower?Math.min(...v):max;
+  bars.querySelectorAll('.ca-bar').forEach((row,i)=>{row.querySelector('.fl').style.width=(v[i]/max*100).toFixed(1)+'%';row.querySelector('.vl').textContent=lower?v[i].toFixed(3)+' ms':v[i].toFixed(3);row.classList.toggle('best',v[i]===best)});
+  $('#caNote').innerHTML=NOTE[m]+' <span style="color:var(--dim)">CI run · 46 labelled queries · synthetic corpus.</span>'}
+ lab.querySelectorAll('.ca-metrics button').forEach(b=>b.onclick=()=>{lab.querySelectorAll('.ca-metrics button').forEach(x=>x.classList.toggle('on',x===b));show(b.dataset.m)});
+ // Animate bars and counters when the panel scrolls into view
+ const io=new IntersectionObserver(es=>{if(!es.some(e=>e.isIntersecting))return;io.disconnect();show('r5');
+  $$('#codeatlas [data-count]').forEach(el=>{const n=+el.dataset.count;if(RM){el.textContent=n;return}let i=0;const t=setInterval(()=>{i++;el.textContent=Math.round(n*i/24);if(i>=24)clearInterval(t)},30)})},{threshold:.25});
+ io.observe($('#codeatlas'));
+ // Agent replay: events and offsets recorded from run be0150a7 on the live deployment (2026-12-07)
+ const EV=[[0,'RUN_STARTED','t-run','supervisor','Workflow issue-triage: GitHub issue triage'],[.01,'PLAN_CREATED','t-run','supervisor','3 steps planned: triage → knowledge → comment'],
+  [.08,'AGENT_STARTED','t-run','issue_triage','Fetch issue #5, classify it, find duplicates'],[3.18,'LLM_CALL','t-llm','issue_triage','gemini-3.5-flash-lite · 2996 ms'],
+  [3.27,'TOOL_CALLED','t-tool','issue_triage','fetch_issue → Issue #5: Rollback returns 500 error for single-release services',1],[4.73,'LLM_CALL','t-llm','issue_triage','gemini-3.5-flash-lite · 1434 ms'],
+  [4.77,'TOOL_CALLED','t-tool','issue_triage','classify_issue → type=bug severity=high duplicates=1',1],[18.72,'RETRY','t-warn','rag_knowledge','Model call failed, retrying the step'],
+  [23.58,'FALLBACK','t-warn','rag_knowledge','Falling back to deterministic, tool-grounded execution',1],[36.94,'RETRY','t-warn','issue_triage','Retrying step comment'],
+  [43.33,'APPROVAL_REQUESTED','t-appr','issue_triage','post_issue_comment needs a human decision']];
+ const trace=$('#caTrace'),st=$('#caSt');let timer=null,run=0;
+ const setSt=(t,c)=>{st.textContent=t;st.className='ca-st '+(c||'')};
+ const add=(e)=>{trace.insertAdjacentHTML('beforeend',`<li><span class="ts">+${e[0].toFixed(2)}s</span><span><span class="ev ${e[2]}">${e[1]}</span><span class="ag">${e[3]}</span>${e[4]}</span></li>`);trace.scrollTop=trace.scrollHeight;$('#caT').textContent=e[0].toFixed(1)};
+ let tools=0;
+ function play(){const my=++run;clearTimeout(timer);trace.innerHTML='';$('#caAppr').hidden=true;tools=0;$('#caTools').textContent=0;$('#caTok').textContent='–';setSt('running','run');$('#caPlay').textContent='↺ Restart';
+  let i=0;(function step(){if(my!==run)return;const e=EV[i++];add(e);if(e[5]){tools++;$('#caTools').textContent=tools}
+   if(i<EV.length)timer=setTimeout(step,RM?0:650);else{setSt('waiting approval','wait');$('#caAppr').hidden=false}})()}
+ function finish(ok){$('#caAppr').hidden=true;if(ok){add([74.59,'APPROVAL_DECIDED','t-appr','you','Approved']);add([74.69,'TOOL_RESULT','t-tool','issue_triage','Comment recorded (demo: not posted to GitHub)']);$('#caTools').textContent=5;add([77.5,'RUN_COMPLETED','t-ok','supervisor','Succeeded · 77.7 s · 6,847 tokens']);$('#caTok').textContent='6,847';$('#caT').textContent='77.7';setSt('succeeded','ok')}
+  else{add([43.4,'APPROVAL_DECIDED','t-appr','you','Rejected: nothing was posted']);add([43.5,'RUN_COMPLETED','t-warn','supervisor','Stopped at the approval gate, side effect skipped']);setSt('rejected','no')}}
+ $('#caPlay').onclick=play;$('#caOk').onclick=()=>finish(true);$('#caNo').onclick=()=>finish(false);
+ // Architecture explorer
+ const N={ui:['Angular 22 UI','Signals, zoneless change detection, Material 3, dark/light themes. Streams agent traces over SSE and renders citations, approvals and the evaluation dashboard.'],
+  cli:['Developer CLI','Plain-JDK command line: <code>codeatlas init · index · search · explain · review · test · agent run</code>, authenticated with scoped API tokens.'],
+  mcp:['MCP server','Zero-dependency Java MCP server over STDIO and Streamable HTTP exposing 6 tools, such as search_codebase and review_pull_request, to any MCP client.'],
+  api:['Spring Boot API','Java 21 + Spring Boot 4.2 with virtual threads. JWT + RBAC, multi-tenancy, rate limiting, audit log, SSRF guard, Flyway migrations and OpenAPI 3 docs.'],
+  gw:['Model gateway','One API over Gemini, OpenAI, Claude, OpenRouter, AWS Bedrock and Ollama: priority routing, retry with backoff, fallback, SSE streaming, schema-validated output, token and cost metering. Keys are AES-256-GCM encrypted and never reach the browser.'],
+  rag:['RAG engine','Secret redaction and prompt-injection screening at ingest, structure-aware chunking, BM25 + pgvector HNSW, reciprocal rank fusion (k=60), reranking, context compression and validated [n] citations.'],
+  ag:['Agent runtime','A supervisor plans from validated templates and runs 8 agents with tool allow-lists, step/token/time budgets, retries, deterministic fallback and output verification. Side effects wait for human approval.'],
+  pg:['PostgreSQL + pgvector','768-dim embeddings in an HNSW cosine index alongside relational data, hosted on Neon. Tested in CI against a real pgvector container with Testcontainers.'],
+  llm:['Gemini + 5 more providers','The live demo uses gemini-3.5-flash-lite for chat and gemini-embedding-001 for embeddings. Providers can be switched per tenant without code changes.'],
+  gh:['GitHub (read-only)','Indexes public repos and reads issues and PRs. Writes need an admin-enabled token, a non-demo tenant and per-action approval; in the demo they are simulated and audited.']};
+ const desc=$('#caDesc');const pick=b=>{lab.querySelectorAll('.ca-row button').forEach(x=>x.classList.toggle('on',x===b));const n=N[b.dataset.n];desc.innerHTML=`<b>${n[0]}</b>${n[1]}`};
+ lab.querySelectorAll('.ca-row button').forEach(b=>b.onclick=()=>pick(b));pick(lab.querySelector('.ca-row button[data-n="api"]'));
+ $('#askCodeAtlas').onclick=()=>{toChat(()=>ask('Tell me about CodeAtlas AI'))};
+})();
+
 $('#chatForm').onsubmit=e=>{e.preventDefault();const v=$('#chatInput').value;$('#chatInput').value='';ask(v)};
 
 /* ---------- impact bars ---------- */
