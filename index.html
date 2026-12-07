@@ -648,6 +648,200 @@ input[type=range]{width:100%;accent-color:var(--acc);margin-top:6px}
 .ca-desc b{display:block;margin-bottom:2px}
 @media(max-width:700px){.ca-stats{grid-template-columns:repeat(2,1fr)}.ca-bar{grid-template-columns:92px 1fr 56px}.ca-lbl{width:100%}.ca-down{padding-left:0}.ca-meter .btn{margin-left:0}}
 @media(prefers-reduced-motion:reduce){.ca-live i,.ca-pane,.ca-trace li,.ca-appr{animation:none}.ca-bar .fl{transition:none}}
+/* ===== project redesign: each project has its own format ===== */
+.bd.sg,.bd.evx,.bd.kb,.bd.ex,.bd.xr{grid-column:1/-1}
+.bd .sg-checks li,.bd .ev-runner li,.bd .kb-log li,.bd .ex-tl li,.bd .ex-feat li,.bd .sd-col li,.bd .ct-list li,.bd .gw-log li{padding-left:0}
+.bd .sg-checks li::before,.bd .ev-runner li::before,.bd .kb-log li::before,.bd .ex-tl li::before,.bd .ex-feat li::before,.bd .sd-col li::before,.bd .ct-list li::before,.bd .gw-log li::before{content:none}
+/* --- SQL guard terminal --- */
+.sg{display:flex;flex-direction:column;gap:16px}
+.sg-head{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:flex-end}
+.sg-head>div:first-child{max-width:720px;display:flex;flex-direction:column;gap:10px}
+.sg-links{display:flex;gap:8px;flex-wrap:wrap}
+.sg-body{display:grid;grid-template-columns:250px 1fr;gap:14px}
+.sg-side{display:flex;flex-direction:column}
+.sg-lbl{font:10.5px var(--mono);color:var(--dim);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+.sg-tbl{border:1px solid var(--line2);border-radius:10px;margin-bottom:8px;overflow:hidden}
+.sg-tbl button{width:100%;text-align:left;border:0;background:var(--panel2);padding:8px 10px;font:600 12px var(--mono);cursor:pointer;color:var(--text)}
+.sg-tbl button:hover{background:color-mix(in srgb,var(--acc) 14%,var(--panel2))}
+.sg-tbl div{padding:6px 10px;font:11px var(--mono);color:var(--muted);line-height:1.5}
+.sg-presets{display:flex;flex-direction:column;gap:6px}
+.sg-presets button{text-align:left;border:1px dashed var(--line2);background:none;border-radius:9px;padding:7px 10px;font-size:12.5px;cursor:pointer;color:var(--text)}
+.sg-presets button:hover{border-style:solid;border-color:var(--coral)}
+.sg-presets button.on{border-style:solid;border-color:var(--acc)}
+.sg-term{background:#0b0f0b;color:#c9f5c0;border-radius:14px;border:1px solid #1f2b1f;padding:0 16px 16px;font-family:var(--mono);display:flex;flex-direction:column;min-width:0}
+.sg-bar{display:flex;align-items:center;gap:6px;margin:0 -16px 12px;padding:9px 14px;border-bottom:1px solid #1f2b1f;font-size:11px;color:#7c9a78}
+.sg-bar i{width:10px;height:10px;border-radius:50%;background:#ff5f57}.sg-bar i:nth-child(2){background:#febc2e}.sg-bar i:nth-child(3){background:#28c840;margin-right:8px}
+.sg-bar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sg-prompt{font-size:12px;color:#7ee787}
+#sgSql{width:100%;min-height:88px;resize:vertical;background:transparent;border:1px solid #1f2b1f;border-radius:8px;color:#e6ffe1;font:13px/1.5 var(--mono);padding:8px 10px;margin-top:4px;outline:none}
+#sgSql:focus{border-color:#3fb950}
+.sg-run{display:flex;align-items:center;gap:12px;margin:10px 0;flex-wrap:wrap}
+.sg-verdict{font:700 12px var(--mono)}
+.sg-verdict.ok{color:#3fb950}.sg-verdict.no{color:#ff7b72}
+.bd .sg-checks{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;font-size:12px;margin-bottom:10px;flex:none}
+.sg-checks li.skip{color:#5d7559!important}
+.sg-checks li{color:#8fb98a!important;font-size:12px!important}
+.sg-checks li.ok::first-letter{color:#3fb950}.sg-checks li.no{color:#ff7b72!important}
+.sg-out{white-space:pre-wrap;font:12px/1.55 var(--mono);color:#d7f5d0;background:#060906;border-radius:8px;padding:10px;min-height:60px;overflow:auto;max-height:220px}
+.sg-out .er{color:#ff7b72}.sg-out .kw{color:#79c0ff}.sg-out table{border-collapse:collapse;margin-top:8px;font-size:11.5px}
+.sg-out th,.sg-out td{border:1px solid #1f2b1f;padding:3px 8px;text-align:left}.sg-out th{color:#7ee787}
+.sg-foot{font-size:12px;color:var(--muted)}
+/* --- Eval runner --- */
+.evx{display:grid;grid-template-columns:1fr 1.25fr;gap:24px}
+.ev-left{display:flex;flex-direction:column;gap:12px}
+.ev-docs{display:flex;flex-wrap:wrap;gap:6px}
+.ev-docs span{font:11px var(--mono);padding:5px 8px;border-radius:7px;background:var(--panel2);border:1px solid var(--line2)}
+.ev-docs span b{color:var(--acc-ink);font-weight:700}
+.ev-ring{display:flex;align-items:center;gap:16px}
+.ev-ring svg{width:96px;height:96px;transform:rotate(-90deg)}
+.ev-ring circle{fill:none;stroke-width:10}.ev-ring .bg{stroke:var(--line)}.ev-ring .fg{stroke:#3fb950;stroke-linecap:round;stroke-dasharray:314.16;stroke-dashoffset:314.16;transition:stroke-dashoffset .5s}
+.ev-ring b{font:700 34px var(--sans);display:block;line-height:1}.ev-ring small{color:var(--muted);font-size:12px}
+.ev-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ev-kpis div{border:1px solid var(--line2);border-radius:10px;padding:8px 10px;background:var(--panel2)}
+.ev-kpis b{font:700 18px var(--sans);display:block}.ev-kpis small{font:10.5px var(--mono);color:var(--muted)}
+.ev-right{display:flex;flex-direction:column;gap:10px;min-width:0}
+.ev-runner{border:1px solid var(--line2);border-radius:12px;overflow:hidden}
+.ev-rh{display:flex;justify-content:space-between;gap:10px;font:11.5px var(--mono);padding:8px 12px;background:var(--panel2);border-bottom:1px solid var(--line2);color:var(--muted)}
+#evList{list-style:none;max-height:270px;overflow:auto}
+#evList li{display:grid;grid-template-columns:38px 1fr auto;gap:10px;align-items:center;padding:7px 12px;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--text);cursor:pointer}
+#evList li:hover{background:var(--panel2)}
+#evList li.sel{background:color-mix(in srgb,var(--acc) 10%,transparent)}
+#evList .id{font:11px var(--mono);color:var(--dim)}
+#evList .qx{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#evList .qx small{display:block;font:10.5px var(--mono);color:var(--muted)}
+.ev-pill{font:700 10px var(--mono);padding:3px 7px;border-radius:6px;border:1px solid var(--line2);color:var(--dim);white-space:nowrap}
+.ev-pill.run{color:#e3b341;border-color:#e3b341}.ev-pill.pass{color:#3fb950;border-color:#3fb950}.ev-pill.fail{color:var(--coral);border-color:var(--coral)}
+.ev-detail{font-size:13px;line-height:1.55;border-left:3px solid var(--vio);padding:6px 12px;color:var(--muted);min-height:70px;white-space:pre-wrap}
+.ev-detail b{color:var(--text)}
+.ev-ask{display:flex;gap:8px}
+.ev-ask input{flex:1;min-width:0;border:1px solid var(--line2);background:var(--panel2);border-radius:10px;padding:9px 12px;color:var(--text);font:inherit;font-size:13px}
+.ev-note{font-size:11.5px;color:var(--dim)}
+/* --- Kanban --- */
+.kb{display:flex;flex-direction:column;gap:12px}
+.kb-head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap}
+.kb-head>div{max-width:740px;display:flex;flex-direction:column;gap:6px}
+.kb-roles{display:flex;flex-wrap:wrap;gap:6px}
+.kb-roles button{font:600 12.5px var(--sans);padding:7px 12px;border-radius:999px;border:1px solid var(--line2);background:var(--panel2);cursor:pointer;color:var(--text)}
+.kb-roles button[aria-checked="true"]{background:var(--vio);border-color:var(--vio);color:#fff}
+.kb-can{font-size:12.5px;color:var(--muted)}.kb-can b{color:var(--text)}
+.kb-board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(132px,1fr);gap:8px;overflow-x:auto;padding-bottom:6px}
+.kb-col{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:8px;min-height:150px;display:flex;flex-direction:column;gap:6px;transition:border-color .15s,background .15s}
+.kb-col.over{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 8%,var(--panel2))}
+.kb-col h6{font:600 10.5px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.03em;display:flex;justify-content:space-between;gap:4px}
+.kb-card{background:var(--panel);border:1px solid var(--line2);border-radius:10px;padding:8px;font-size:12px;cursor:grab;display:flex;flex-direction:column;gap:2px;animation:caIn .3s ease}
+.kb-card.lock{cursor:not-allowed;opacity:.75}
+.kb-card b{font-size:12.5px}.kb-card small{color:var(--muted);font-size:11px}
+.kb-card .kb-act{display:flex;gap:4px;margin-top:4px;flex-wrap:wrap}
+.kb-card .kb-act button{font:600 10.5px var(--mono);padding:3px 6px;border-radius:6px;border:1px solid var(--line2);background:var(--panel2);cursor:pointer;color:var(--text)}
+.kb-card .kb-act button:hover{border-color:var(--acc)}
+.kb-log{border:1px solid var(--line2);border-radius:12px;padding:10px 12px}
+.kb-lh{display:flex;justify-content:space-between;font:11px var(--mono);color:var(--dim);margin-bottom:6px;text-transform:uppercase}
+#kbLog{list-style:none;max-height:120px;overflow:auto;display:flex;flex-direction:column-reverse;gap:4px}
+#kbLog li{font:11.5px var(--mono);color:var(--text)}#kbLog li.den{color:var(--coral)}
+/* --- Exam paper --- */
+.ex{display:grid;grid-template-columns:1fr 1.15fr;gap:24px;align-items:start}
+.ex-info{display:flex;flex-direction:column;gap:12px}
+.ex-feat{list-style:none;display:flex;flex-direction:column;gap:6px}
+.ex-feat li{font-size:13.5px}
+.ex-proof{font:12px var(--mono);color:var(--muted)}.ex-proof b{color:var(--acc-ink)}
+.ex-paper{background:#fbfaf6;color:#1b1b18;border-radius:6px;padding:18px 20px;box-shadow:0 18px 40px -18px rgba(0,0,0,.6),0 0 0 1px rgba(0,0,0,.06);border-top:6px solid #006db7;position:relative;background-image:repeating-linear-gradient(#fbfaf6 0 27px,#e8eef6 27px 28px)}
+.ex-paper::after{content:"";position:absolute;top:0;bottom:0;left:30px;border-left:1.5px solid rgba(244,129,32,.45);pointer-events:none}
+.ex-top{display:flex;justify-content:space-between;align-items:center;padding-left:22px}
+.ex-top b{font:700 17px var(--serif);font-size:20px;display:block}.ex-top small{font:11px var(--mono);color:#6b6b62}
+.ex-timer{font:700 22px var(--mono);color:#006db7;border:2px solid #006db7;border-radius:10px;padding:2px 10px;background:#fff}
+.ex-timer.warn{color:#d4380d;border-color:#d4380d;animation:caPulse 1s infinite}
+.ex-status{display:flex;justify-content:space-between;font:11px var(--mono);color:#6b6b62;margin:10px 0 6px;padding-left:22px}
+.ex-q{padding-left:22px;display:flex;flex-direction:column;gap:12px;min-height:180px}
+.ex-q fieldset{border:0}
+.ex-q legend{font-weight:700;font-size:14px;margin-bottom:4px}
+.ex-q label{display:flex;gap:8px;align-items:center;font-size:13.5px;padding:3px 0;cursor:pointer}
+.ex-q label.right{color:#1a7f37;font-weight:600}.ex-q label.wrong{color:#cf222e;text-decoration:line-through}
+.ex-q .ex-ph{color:#6b6b62;font-size:13.5px;font-style:italic;padding-top:30px}
+.ex-actions{display:flex;gap:8px;margin-top:12px;padding-left:22px;flex-wrap:wrap}
+.ex-paper .btn{color:#1b1b18;background:#fff;border-color:rgba(0,0,0,.2)}
+.ex-paper .btn.pri{background:#006db7;border-color:#006db7;color:#fff}
+.ex-paper .btn[disabled]{opacity:.45;cursor:not-allowed}
+.ex-tl{list-style:none;margin-top:10px;padding-left:22px;font:11px var(--mono);color:#6b6b62;display:flex;flex-direction:column;gap:2px}
+.bd .ex-tl li{color:#6b6b62;font-size:11px}
+.ex-result{font:700 15px var(--sans);padding:8px 12px;border-radius:8px;margin-top:4px}
+.ex-result.pass{background:#dafbe1;color:#1a7f37}.ex-result.fail{background:#ffebe9;color:#cf222e}
+/* --- X-ray --- */
+.xr{display:grid;grid-template-columns:.9fr 1.6fr;gap:22px;align-items:center}
+.xr-info{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.xr-hint{font-size:11.5px;color:var(--dim)}
+.xr-info .tp,.ex-info .tp,.ev-left .tp{width:100%;gap:12px}
+.xr-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.xr-grid div{border:1px dashed var(--line2);border-radius:10px;padding:10px;font-family:var(--mono);position:relative}
+.xr-grid b{display:block;font:700 22px var(--sans);color:var(--sky)}
+.xr-grid small{font-size:10.5px;color:var(--muted)}
+body.xray button,body.xray a,body.xray input,body.xray textarea,body.xray select,body.xray [tabindex]{outline:1.5px dashed var(--coral)!important;outline-offset:2px}
+/* --- case demos --- */
+.case-tabs{display:flex;gap:6px;margin-bottom:10px}
+.case-tabs button{font:600 12px var(--mono);padding:6px 11px;border-radius:8px;border:1px solid var(--line2);background:var(--panel2);cursor:pointer;color:var(--muted)}
+.case-tabs button.on{background:var(--acc);border-color:var(--acc);color:#0b0b0c}
+.sd-q{display:flex;gap:8px;margin-bottom:8px}
+.sd-q input{flex:1;min-width:0;border:1px solid var(--line2);background:var(--panel2);border-radius:10px;padding:9px 12px;color:var(--text);font:13px var(--mono)}
+.sd-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.sd-chips button{font-size:11.5px;padding:5px 9px;border-radius:999px;border:1px dashed var(--line2);background:none;cursor:pointer;color:var(--text)}
+.sd-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.sd-col{border:1px solid var(--line2);border-radius:10px;padding:8px;min-width:0}
+.sd-col h6{font:700 10.5px var(--mono);text-transform:uppercase;margin-bottom:6px;display:flex;justify-content:space-between}
+.sd-col ol{list-style:none;display:flex;flex-direction:column;gap:5px}
+.sd-col li{font-size:11.5px!important;color:var(--text)!important;border-radius:7px;padding:5px 7px;background:var(--panel2);line-height:1.35}
+.sd-col li small{display:block;font:10px var(--mono);color:var(--muted)}
+.sd-col li.tgt{box-shadow:inset 3px 0 0 #3fb950}
+.sd-col li.none{background:none;color:var(--dim)!important;font-style:italic}
+.sd-note{font-size:11.5px;color:var(--dim);margin-top:8px}
+.ct-doc{font-size:13px;line-height:1.7;border:1px solid var(--line2);border-radius:10px;padding:12px 14px;background:var(--panel2);max-height:190px;overflow:auto}
+.ct-doc mark{border-radius:4px;padding:0 2px;color:inherit;transition:background .3s}
+.ct-doc mark.d{background:color-mix(in srgb,var(--sky) 30%,transparent)}.ct-doc mark.v{background:color-mix(in srgb,#3fb950 30%,transparent)}
+.ct-doc mark.o{background:color-mix(in srgb,var(--vio) 26%,transparent)}.ct-doc mark.p{background:color-mix(in srgb,var(--coral) 26%,transparent)}
+.ct-row{display:flex;gap:8px;align-items:center;margin:10px 0;flex-wrap:wrap}
+.ct-leg{display:flex;gap:10px;font:11px var(--mono);color:var(--muted);flex-wrap:wrap}
+.ct-leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.ct-time{height:8px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:4px}
+.ct-time i{display:block;height:100%;width:100%;background:var(--coral);transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.ct-list{list-style:none;display:flex;flex-direction:column;gap:4px;margin-top:8px}
+.ct-list li{font-size:12.5px!important;color:var(--text)!important}
+.ct-route{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.ct-route button{text-align:left;font-size:12px;padding:7px 9px;border-radius:9px;border:1px solid var(--line2);background:var(--panel2);cursor:pointer;color:var(--text)}
+.ct-route button small{display:block;font:10.5px var(--mono);color:var(--muted)}
+.ct-route button.done{border-color:#3fb950}.ct-route button.man{border-color:var(--coral)}
+.ns{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ns-form{border:1px solid var(--line2);border-radius:12px;padding:12px;background:var(--panel2);display:flex;flex-direction:column;gap:8px}
+.ns-form[dir="rtl"]{font-family:"Noto Sans Arabic",Tahoma,var(--sans)}
+.ns-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ns-top b{font-size:14px}
+.ns-lang{font:600 11px var(--mono);padding:4px 9px;border-radius:7px;border:1px solid var(--line2);background:var(--panel);cursor:pointer;color:var(--text)}
+.ns-steps{display:flex;gap:4px}.ns-steps i{flex:1;height:4px;border-radius:3px;background:var(--line2)}.ns-steps i.on{background:var(--acc)}
+.ns-form label{font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:4px}
+.ns-form input,.ns-form select{border:1px solid var(--line2);background:var(--panel);border-radius:8px;padding:7px 9px;color:var(--text);font:inherit;font-size:13px}
+.ns-seg{display:flex;gap:6px}.ns-seg button{flex:1;padding:7px;border-radius:8px;border:1px solid var(--line2);background:var(--panel);cursor:pointer;font-size:12.5px;color:var(--text)}
+.ns-seg button.on{border-color:var(--acc);box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 35%,transparent)}
+.ns-nav{display:flex;justify-content:space-between;gap:8px;margin-top:auto}
+.ns-err{font-size:11.5px;color:var(--coral);min-height:16px}
+.ns-sum{font-size:12.5px;line-height:1.7}
+.ns-dash{border:1px solid var(--line2);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.ns-dash h6{font:700 11px var(--mono);text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between}
+.ns-bar{display:grid;grid-template-columns:92px 1fr 26px;gap:8px;align-items:center;font-size:12px}
+.ns-bar .t{height:12px;border-radius:6px;background:var(--line);overflow:hidden}.ns-bar .t i{display:block;height:100%;background:var(--sky);transition:width .6s}
+.ns-bar.you .t i{background:var(--acc)}
+.ns-st{display:flex;height:12px;border-radius:6px;overflow:hidden}.ns-st i{transition:flex .6s}
+.ns-leg{display:flex;gap:10px;flex-wrap:wrap;font:10.5px var(--mono);color:var(--muted)}.ns-leg i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px}
+/* --- CodeAtlas failover sim --- */
+.gw-prov{display:flex;flex-direction:column;gap:6px}
+.gw-row{display:grid;grid-template-columns:22px 1fr 150px;gap:8px;align-items:center;font-size:13px;padding:6px 8px;border-radius:9px;border:1px solid var(--line);background:var(--panel);transition:border-color .2s,box-shadow .2s}
+.gw-row .pr{font:11px var(--mono);color:var(--dim)}
+.gw-row select{border:1px solid var(--line2);background:var(--panel2);border-radius:7px;padding:4px 6px;color:var(--text);font:12px var(--mono)}
+.gw-row.try{border-color:#e3b341;box-shadow:0 0 0 2px color-mix(in srgb,#e3b341 30%,transparent)}
+.gw-row.win{border-color:#3fb950;box-shadow:0 0 0 2px color-mix(in srgb,#3fb950 30%,transparent)}
+.gw-row.dead{opacity:.6}
+.gw-ctl{display:flex;gap:10px;align-items:center;margin:10px 0;flex-wrap:wrap;font-size:12.5px}
+.gw-ctl label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.gw-log{list-style:none;font:11.5px var(--mono);display:flex;flex-direction:column;gap:3px;max-height:96px;overflow:auto}
+.gw-log li{color:var(--text)!important;font-size:11.5px!important}.gw-log li.w{color:#e3b341!important}.gw-log li.e{color:var(--coral)!important}.gw-log li.g{color:#3fb950!important}
+@media(max-width:900px){.sg-body,.evx,.ex,.xr,.ns{grid-template-columns:1fr}.sd-cols{grid-template-columns:1fr}.xr-grid{grid-template-columns:repeat(2,1fr)}.sg-checks{grid-template-columns:1fr}.gw-row{grid-template-columns:22px 1fr 120px}}
+@media(prefers-reduced-motion:reduce){.kb-card,.ex-timer.warn{animation:none}.ev-ring .fg,.ns-bar .t i,.ct-time i{transition:none}}
 </style>
 </head>
 <body>
@@ -995,7 +1189,7 @@ input[type=range]{width:100%;accent-color:var(--acc);margin-top:6px}
           <div class="ca-tabs" role="tablist" aria-label="CodeAtlas explorer">
             <button role="tab" aria-selected="true" data-ca="bench">📊 Benchmark</button>
             <button role="tab" aria-selected="false" data-ca="agent">🤖 Agent replay</button>
-            <button role="tab" aria-selected="false" data-ca="arch">🧭 Architecture</button>
+            <button role="tab" aria-selected="false" data-ca="arch">🔀 Failover sim</button>
           </div>
           <div class="ca-pane" data-pane="bench" role="tabpanel">
             <div class="ca-metrics" role="group" aria-label="Metric">
@@ -1022,82 +1216,100 @@ input[type=range]{width:100%;accent-color:var(--acc);margin-top:6px}
             </div>
           </div>
           <div class="ca-pane" data-pane="arch" role="tabpanel" hidden>
-            <div class="ca-arch">
-              <div class="ca-row"><span class="ca-lbl">clients</span><button data-n="ui">Angular 22 UI</button><button data-n="cli">Developer CLI</button><button data-n="mcp">MCP server</button></div>
-              <div class="ca-down">↓ REST · SSE · JSON-RPC ↓</div>
-              <div class="ca-row"><span class="ca-lbl">platform</span><button data-n="api" class="on">Spring Boot API</button><button data-n="gw">Model gateway</button><button data-n="rag">RAG engine</button><button data-n="ag">Agent runtime</button></div>
-              <div class="ca-down">↓ JDBC · HTTPS ↓</div>
-              <div class="ca-row"><span class="ca-lbl">data · AI</span><button data-n="pg">PostgreSQL + pgvector</button><button data-n="llm">Gemini + 5 more</button><button data-n="gh">GitHub (read-only)</button></div>
-            </div>
-            <div class="ca-desc" id="caDesc" aria-live="polite"></div>
+            <div class="gw-prov" id="gwProv"></div>
+            <div class="gw-ctl"><button class="btn sm pri" id="gwSend">▶ Send request</button><label><input type="checkbox" id="gwStream"/> streaming</label><button class="btn sm" id="gwChaos">🎲 Random outage</button></div>
+            <ol class="gw-log" id="gwLog" aria-live="polite"><li>Set each provider's health, then send a request through the gateway.</li></ol>
           </div>
         </div>
       </div>
-      <div class="panel glow bd feat rv">
-        <div style="display:flex;flex-direction:column;gap:12px">
-          <div class="tp"><span>PERSONAL · AGENTIC AI · LIVE DEMO</span><span>open source</span></div>
-          <h4 style="font-size:28px">AI-Powered Data Engineering Copilot <span class="new">NEW</span></h4>
-          <p>Ask in plain English and a LangGraph router hands the question to the right specialist agent: <b style="color:var(--text)">SQL, Docs (RAG), dbt, Data quality or Airflow pipeline</b>. Every SQL statement passes a parser-based guard before it can run, answers cite their sources, and anything that could change data needs a human click.</p>
-          <div class="flow"><span>Question</span><b>→</b><span class="ai">LangGraph router</span><b>→</b><span class="ai">Specialist agent</span><b>→</b><span class="ai">SQL guard</span><b>→</b><span>Human approval</span></div>
-          <div class="chips"><b class="chip">Angular 19</b><b class="chip">FastAPI</b><b class="chip">LangGraph</b><b class="chip">OpenAI</b><b class="chip">sqlglot</b><b class="chip">Snowflake</b><b class="chip">dbt</b><b class="chip">Airflow</b><b class="chip">Docker</b></div>
-          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:4px"><a class="btn sm pri" href="https://sureshnarayananankumar.github.io/ai-powered-data-engineering-copilot/" target="_blank" rel="noopener">▶ Live demo ↗</a><a class="btn sm" href="https://github.com/sureshnarayananankumar/ai-powered-data-engineering-copilot" target="_blank" rel="noopener">View code ↗</a><button class="btn sm" id="askDECopilot">Ask copilot about it</button></div>
+      <div class="panel bd rv sg" id="decopilot">
+        <div class="sg-head">
+          <div>
+            <div class="tp"><span>PERSONAL · AGENTIC AI · LIVE DEMO</span><span>open source</span></div>
+            <h4 style="font-size:28px">AI-Powered Data Engineering Copilot <span class="new">NEW</span></h4>
+            <p>Five specialist agents (SQL, Docs, dbt, Data quality, Airflow) behind a LangGraph router. The part I'm proudest of is the <b style="color:var(--text)">SQL guard</b>: nothing reaches Snowflake unless it passes. Try to break it below.</p>
+          </div>
+          <div class="sg-links"><a class="btn sm pri" href="https://sureshnarayananankumar.github.io/ai-powered-data-engineering-copilot/" target="_blank" rel="noopener">▶ Live demo ↗</a><a class="btn sm" href="https://github.com/sureshnarayananankumar/ai-powered-data-engineering-copilot" target="_blank" rel="noopener">View code ↗</a><button class="btn sm" id="askDECopilot">Ask copilot about it</button></div>
         </div>
-        <ul>
-          <li><b style="color:var(--text)">5 specialist agents:</b> SQL, Docs (RAG), dbt, Data quality and Airflow pipeline, routed by LangGraph</li>
-          <li><b style="color:var(--text)">SQL guard:</b> sqlglot parse tree blocks DML/DDL and multi-statements, rejects unknown tables and non-allowlisted schemas, and enforces a row limit</li>
-          <li><b style="color:var(--text)">Human in the loop:</b> queries run only when you press Run; Airflow retry/clear is locked behind approval</li>
-          <li><b style="color:var(--text)">dbt lineage:</b> materialization, upstream/downstream models and tests from manifest.json</li>
-          <li><b style="color:var(--text)">Incident triage:</b> Airflow log → DAG and task, error evidence and likely cause, labelled confirmed or unknown</li>
-          <li><b style="color:var(--text)">Angular front end:</b> agent trace, typing replies, syntax-highlighted SQL, live guardrail checklist, chart/table toggle, dark/light themes</li>
-          <li><b style="color:var(--text)">Live demo:</b> runs fully in the browser on synthetic data through an Angular HTTP interceptor, auto-deployed to GitHub Pages</li>
-          <li><b style="color:var(--text)">Tested:</b> 33 pytest + 8 Angular tests, GitHub Actions CI</li>
-        </ul>
+        <div class="sg-body">
+          <aside class="sg-side">
+            <div class="sg-lbl">schema.json · click to insert</div>
+            <div id="sgSchema"></div>
+            <div class="sg-lbl" style="margin-top:14px">try an attack</div>
+            <div class="sg-presets" id="sgPresets"></div>
+          </aside>
+          <div class="sg-term">
+            <div class="sg-bar"><i></i><i></i><i></i><span>sql_guard.validate_sql() · allowlist ANALYTICS, STAGING · max 500 rows</span></div>
+            <label class="sg-prompt" for="sgSql">snowflake&gt;</label>
+            <textarea id="sgSql" spellcheck="false" aria-label="SQL to validate"></textarea>
+            <div class="sg-run"><button class="btn sm pri" id="sgRun">⏎ Run through guard</button><span class="sg-verdict" id="sgVerdict"></span></div>
+            <ul class="sg-checks" id="sgChecks"></ul>
+            <pre class="sg-out" id="sgOut"></pre>
+          </div>
+        </div>
+        <div class="sg-foot">A JavaScript port of the guard's rules for this page. The real guard parses with <b>sqlglot</b>, and even a passing query only runs when the user presses Run.</div>
       </div>
-      <div class="panel glow bd feat rv">
-        <div style="display:flex;flex-direction:column;gap:12px">
-          <div class="tp"><span>PERSONAL · GENAI · RAG + AGENT</span><span>open source</span></div>
+
+      <div class="panel bd rv evx" id="dataops">
+        <div class="ev-left">
+          <div class="tp"><span>PERSONAL · AGENTIC RAG · LIVE DEMO</span><span>open source</span></div>
           <h4 style="font-size:28px">DataOps AI Assistant <span class="new">NEW</span></h4>
-          <p>Upload technical docs (dbt, Snowflake, SQL, pipeline runbooks) and ask questions. A LangGraph agent retrieves passages with RAG, checks its own answer against the sources, cites exactly which documents it used, and says <b style="color:var(--text)">"I don't know"</b> instead of guessing.</p>
-          <div class="flow"><span>Query understanding</span><b>→</b><span class="ai">Retrieval</span><b>→</b><span class="ai">Generation</span><b>→</b><span class="ai">LLM-as-judge</span><b>→</b><span>Final answer</span><b>↺</b><span style="border-style:dashed">auto-retry</span></div>
-          <div class="chips"><b class="chip">Python 3.11+</b><b class="chip">FastAPI</b><b class="chip">LangGraph</b><b class="chip">ChromaDB</b><b class="chip">React</b><b class="chip">Google Gemini</b><b class="chip">OpenAI</b></div>
-          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:4px"><a class="btn sm pri" href="https://sureshnarayananankumar.github.io/dataops-ai-assistant/" target="_blank" rel="noopener">▶ Live demo ↗</a><a class="btn sm" href="https://github.com/sureshnarayananankumar/dataops-ai-assistant" target="_blank" rel="noopener">View code ↗</a><button class="btn sm" id="askDataOps">Ask copilot about it</button></div>
+          <p>Answers questions about dbt, Snowflake and pipeline docs, and judges its own answers. Below, its <b style="color:var(--text)">real evaluation set</b> runs live in your browser against the <b style="color:var(--text)">real sample documents</b> from the repo.</p>
+          <div class="ev-docs" id="evDocs"></div>
+          <div class="ev-ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" class="bg"/><circle cx="60" cy="60" r="50" class="fg" id="evArc"/></svg><div><b id="evPass">–</b><small>tests passed</small></div></div>
+          <div class="ev-kpis"><div><b id="evHit">–</b><small>retrieval hit rate</small></div><div><b id="evAbs">–</b><small>honest "I don't know"</small></div><div><b id="evRetry">–</b><small>auto-retries</small></div></div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn sm pri" id="evRun">▶ Run eval suite</button><a class="btn sm" href="https://sureshnarayananankumar.github.io/dataops-ai-assistant/" target="_blank" rel="noopener">Live demo ↗</a><a class="btn sm" href="https://github.com/sureshnarayananankumar/dataops-ai-assistant" target="_blank" rel="noopener">Code ↗</a><button class="btn sm" id="askDataOps">Ask copilot</button></div>
         </div>
-        <ul>
-          <li><b style="color:var(--text)">Document upload:</b> PDF, TXT, Markdown and SQL files</li>
-          <li><b style="color:var(--text)">Ingestion pipeline:</b> text extraction → chunking → embeddings → ChromaDB</li>
-          <li><b style="color:var(--text)">RAG retrieval:</b> semantic search, optionally limited to selected documents</li>
-          <li><b style="color:var(--text)">LangGraph agent</b> with one automatic retry (improved query + more context) when an answer isn't supported</li>
-          <li><b style="color:var(--text)">Answer evaluation:</b> LLM-as-judge checks relevance and groundedness on every answer</li>
-          <li><b style="color:var(--text)">Source references:</b> document name, PDF page, chunk and match score, with numbered citations</li>
-          <li><b style="color:var(--text)">Honest "I don't know"</b> when the documents lack the answer</li>
-          <li><b style="color:var(--text)">Offline evaluation suite:</b> test dataset + report (retrieval hit rate, groundedness)</li>
-          <li><b style="color:var(--text)">React dashboard:</b> document sidebar, chat, loading state, responsive layout</li>
-          <li><b style="color:var(--text)">Configurable LLM:</b> Google Gemini (free tier) by default, OpenAI optional</li>
-        </ul>
+        <div class="ev-right">
+          <div class="ev-runner"><div class="ev-rh"><span>$ python -m app.evaluation.run_evaluation</span><span id="evClock">idle</span></div><ol id="evList"></ol></div>
+          <div class="ev-detail" id="evDetail">Run the suite, then click any test to see the answer, its citations and why it passed.</div>
+          <form class="ev-ask" id="evAsk"><input id="evQ" placeholder="Or add your own test question…" aria-label="Your own question"/><button class="btn sm">Run</button></form>
+          <div class="ev-note">In-browser engine from the repo's live demo: TF-IDF retrieval, extractive answers and a coverage check stand in for embeddings and the LLM judge.</div>
+        </div>
       </div>
-      <div class="panel glow bd rv">
-        <div class="tp"><span>PERSONAL · FULL STACK</span><span>open source</span></div>
-        <h4>HR ATS: Applicant Tracking</h4>
-        <p>Hiring from requisition to onboarding.</p>
-        <ul><li>Multi-level requisition approvals and a public careers portal</li><li>12-stage Kanban pipeline, scorecards and offer approvals</li><li>6 roles and 70 permissions, MFA, CSRF protection, rate limiting and audit logs</li></ul>
-        <div class="chips"><b class="chip">React</b><b class="chip">NestJS</b><b class="chip">Prisma</b><b class="chip">MySQL</b><b class="chip">Redis</b><b class="chip">Docker</b></div>
-        <a class="gh" href="https://github.com/sureshnarayananankumar/hr-ats" target="_blank" rel="noopener">View code ↗</a>
+
+      <div class="panel bd rv kb" id="hrats">
+        <div class="kb-head">
+          <div>
+            <div class="tp"><span>PERSONAL · FULL STACK</span><span>React · NestJS · Prisma · MySQL</span></div>
+            <h4>HR ATS: a hiring pipeline you can drive</h4>
+            <p>Switch roles and move candidates. Like the real app, every move is checked against the role's permissions, and nobody is hired until they accept their offer.</p>
+          </div>
+          <a class="btn sm" href="https://github.com/sureshnarayananankumar/hr-ats" target="_blank" rel="noopener">View code ↗</a>
+        </div>
+        <div class="kb-roles" id="kbRoles" role="radiogroup" aria-label="Sign in as"></div>
+        <div class="kb-can" id="kbCan"></div>
+        <div class="kb-board" id="kbBoard"></div>
+        <div class="kb-log"><div class="kb-lh"><span>Stage history · immutable</span><span id="kbCount">0 moves</span></div><ol id="kbLog"></ol></div>
       </div>
-      <div class="panel glow bd rv d1">
-        <div class="tp"><span>PERSONAL · FULL STACK</span><span>open source</span></div>
-        <h4>AssessHub: Assessments</h4>
-        <p>Timed assessments with auto-grading.</p>
-        <ul><li>Question bank: MCQ, short and long answers, coding, file upload</li><li>Server-timed attempts, autosave and tab-focus monitoring</li><li>55 JUnit/Mockito tests and 19 Vitest tests</li></ul>
-        <div class="chips"><b class="chip">Java 21</b><b class="chip">Spring Boot</b><b class="chip">React 18</b><b class="chip">MySQL</b><b class="chip">Docker</b></div>
-        <a class="gh" href="https://github.com/sureshnarayananankumar/assessment-tracking" target="_blank" rel="noopener">View code ↗</a>
+
+      <div class="panel bd rv ex" id="assesshub">
+        <div class="ex-info">
+          <div class="tp"><span>PERSONAL · FULL STACK</span><span>Java 21 · Spring Boot · React</span></div>
+          <h4>AssessHub: sit a 60-second test</h4>
+          <p>The timer, autosave and focus monitor below behave like AssessHub's assessment engine. Try switching tabs mid-test.</p>
+          <ul class="ex-feat"><li><b>⏱ Server-timed:</b> the deadline is fixed when you start, then auto-submit at zero</li><li><b>💾 Autosave:</b> debounced save on every change</li><li><b>👁 Focus monitor:</b> tab switches are logged for human review, never auto-labelled as cheating</li><li><b>✅ Auto-grading</b> for objective questions</li></ul>
+          <div class="ex-proof"><b>55</b> JUnit/Mockito tests · <b>19</b> Vitest tests · 4 roles</div>
+          <a class="btn sm" href="https://github.com/sureshnarayananankumar/assessment-tracking" target="_blank" rel="noopener">View code ↗</a>
+        </div>
+        <div class="ex-paper" id="exPaper">
+          <div class="ex-top"><div><b>Secure Web Basics</b><small>3 questions · pass mark 2/3</small></div><div class="ex-timer" id="exTimer">01:00</div></div>
+          <div class="ex-status"><span id="exSave">not started</span><span id="exFocus">👁 0 focus events</span></div>
+          <div class="ex-q" id="exQs"></div>
+          <div class="ex-actions"><button class="btn sm pri" id="exStart">▶ Start assessment</button><button class="btn sm" id="exSubmit" disabled>Submit</button></div>
+          <ol class="ex-tl" id="exTl"></ol>
+        </div>
       </div>
-      <div class="panel glow bd rv d2">
-        <div class="tp"><span>THIS SITE</span><span>vanilla JS</span></div>
-        <h4>Portfolio Copilot</h4>
-        <p>The page you're on.</p>
-        <ul><li>In-browser RAG agent with retrieval, ranking and citations</li><li>JD fit analyser with skill-synonym matching</li><li>Animated agent graph and architecture diagrams, with no frameworks</li></ul>
-        <div class="chips"><b class="chip">HTML</b><b class="chip">CSS</b><b class="chip">JavaScript</b><b class="chip">SVG</b></div>
-        <a class="gh" href="https://github.com/sureshnarayananankumar" target="_blank" rel="noopener">GitHub profile ↗</a>
+
+      <div class="panel bd rv xr" id="xray">
+        <div class="xr-info">
+          <div class="tp"><span>THIS SITE</span><span>vanilla JS · no framework</span></div>
+          <h4>Portfolio Copilot: X-ray this page</h4>
+          <p>These numbers are measured from the page you're on, right now.</p>
+          <button class="btn sm pri" id="xrBtn" aria-pressed="false">◎ X-ray mode</button>
+          <small class="xr-hint">Outlines every interactive element on the page.</small>
+        </div>
+        <div class="xr-grid" id="xrGrid"></div>
       </div>
     </div>
   </div>
@@ -1368,20 +1580,573 @@ $('#askDECopilot').onclick=()=>{toChat(()=>ask('Tell me about the Data Engineeri
  function finish(ok){$('#caAppr').hidden=true;if(ok){add([74.59,'APPROVAL_DECIDED','t-appr','you','Approved']);add([74.69,'TOOL_RESULT','t-tool','issue_triage','Comment recorded (demo: not posted to GitHub)']);$('#caTools').textContent=5;add([77.5,'RUN_COMPLETED','t-ok','supervisor','Succeeded · 77.7 s · 6,847 tokens']);$('#caTok').textContent='6,847';$('#caT').textContent='77.7';setSt('succeeded','ok')}
   else{add([43.4,'APPROVAL_DECIDED','t-appr','you','Rejected: nothing was posted']);add([43.5,'RUN_COMPLETED','t-warn','supervisor','Stopped at the approval gate, side effect skipped']);setSt('rejected','no')}}
  $('#caPlay').onclick=play;$('#caOk').onclick=()=>finish(true);$('#caNo').onclick=()=>finish(false);
- // Architecture explorer
- const N={ui:['Angular 22 UI','Signals, zoneless change detection, Material 3, dark/light themes. Streams agent traces over SSE and renders citations, approvals and the evaluation dashboard.'],
-  cli:['Developer CLI','Plain-JDK command line: <code>codeatlas init · index · search · explain · review · test · agent run</code>, authenticated with scoped API tokens.'],
-  mcp:['MCP server','Zero-dependency Java MCP server over STDIO and Streamable HTTP exposing 6 tools, such as search_codebase and review_pull_request, to any MCP client.'],
-  api:['Spring Boot API','Java 21 + Spring Boot 4.2 with virtual threads. JWT + RBAC, multi-tenancy, rate limiting, audit log, SSRF guard, Flyway migrations and OpenAPI 3 docs.'],
-  gw:['Model gateway','One API over Gemini, OpenAI, Claude, OpenRouter, AWS Bedrock and Ollama: priority routing, retry with backoff, fallback, SSE streaming, schema-validated output, token and cost metering. Keys are AES-256-GCM encrypted and never reach the browser.'],
-  rag:['RAG engine','Secret redaction and prompt-injection screening at ingest, structure-aware chunking, BM25 + pgvector HNSW, reciprocal rank fusion (k=60), reranking, context compression and validated [n] citations.'],
-  ag:['Agent runtime','A supervisor plans from validated templates and runs 8 agents with tool allow-lists, step/token/time budgets, retries, deterministic fallback and output verification. Side effects wait for human approval.'],
-  pg:['PostgreSQL + pgvector','768-dim embeddings in an HNSW cosine index alongside relational data, hosted on Neon. Tested in CI against a real pgvector container with Testcontainers.'],
-  llm:['Gemini + 5 more providers','The live demo uses gemini-3.5-flash-lite for chat and gemini-embedding-001 for embeddings. Providers can be switched per tenant without code changes.'],
-  gh:['GitHub (read-only)','Indexes public repos and reads issues and PRs. Writes need an admin-enabled token, a non-demo tenant and per-action approval; in the demo they are simulated and audited.']};
- const desc=$('#caDesc');const pick=b=>{lab.querySelectorAll('.ca-row button').forEach(x=>x.classList.toggle('on',x===b));const n=N[b.dataset.n];desc.innerHTML=`<b>${n[0]}</b>${n[1]}`};
- lab.querySelectorAll('.ca-row button').forEach(b=>b.onclick=()=>pick(b));pick(lab.querySelector('.ca-row button[data-n="api"]'));
+ // Failover simulator: rules from GatewayRouter.java (2 attempts per provider, 400 ms linear backoff,
+ // retry only on 429 / 5xx / network errors, bad key or bad request skips straight to the next provider,
+ // and no fallback once streaming has started)
+ const GP=['Gemini','OpenAI','Claude','OpenRouter','Bedrock','Ollama'];
+ const GS={ok:['healthy',0],e503:['503 overloaded',1],e429:['429 rate limited',1],timeout:['network timeout',1],e401:['401 bad key',0],mid:['fails mid-stream',1]};
+ const gst=GP.map((p,i)=>i===0?'e503':i===1?'e401':'ok');
+ $('#gwProv').innerHTML=GP.map((p,i)=>`<div class="gw-row" id="gwr${i}"><span class="pr">${i+1}</span><b>${p}</b><select data-i="${i}" aria-label="${p} health">${Object.entries(GS).map(([k,v])=>`<option value="${k}" ${gst[i]===k?'selected':''}>${v[0]}</option>`).join('')}</select></div>`).join('');
+ $$('#gwProv select').forEach(s=>s.onchange=()=>gst[+s.dataset.i]=s.value);
+ const glog=(m,c)=>{$('#gwLog').insertAdjacentHTML('beforeend',`<li class="${c||''}">${m}</li>`);$('#gwLog').scrollTop=1e6};
+ const nap=ms=>new Promise(r=>setTimeout(r,RM?0:ms));let gwRun=0;
+ $('#gwChaos').onclick=()=>{const keys=Object.keys(GS);$$('#gwProv select').forEach((s,i)=>{const k=Math.random()<.55?'ok':keys[1+Math.floor(Math.random()*(keys.length-1))];s.value=k;gst[i]=k})};
+ $('#gwSend').onclick=async()=>{const my=++gwRun,stream=$('#gwStream').checked;$('#gwLog').innerHTML='';$$('.gw-row').forEach(r=>r.className='gw-row');let t=0;
+  glog(`→ request · ${stream?'streaming':'non-streaming'} · ${GP.length} candidates by priority`);
+  for(let i=0;i<GP.length;i++){const row=$('#gwr'+i),st=gst[i];
+   for(let a=1;a<=2;a++){if(my!==gwRun)return;row.classList.add('try');await nap(380);
+    if(st==='ok'){row.className='gw-row win';glog(`✓ ${GP[i]} answered on attempt ${a}${i?` · fallback from ${GP[0]}`:''} · ~${t} ms spent on backoff`,'g');return}
+    if(st==='mid'&&stream){row.className='gw-row dead';glog(`✗ ${GP[i]} failed after text was already streamed. The error is surfaced, with no fallback, so two models' output never gets mixed.`,'e');return}
+    const retry=GS[st][1];glog(`✗ ${GP[i]} attempt ${a}: ${GS[st][0]}${retry?'':' · not retryable'}`,retry?'w':'e');
+    if(!retry)break;if(a<2){const w=400*a;t+=w;glog(`  … backoff ${w} ms`,'w');await nap(Math.min(w,500))}}
+   row.className='gw-row dead'}
+  glog('✗ All providers failed. The client gets a clear error, and every attempt is metered for usage.','e')};
  $('#askCodeAtlas').onclick=()=>{toChat(()=>ask('Tell me about CodeAtlas AI'))};
+})();
+/* DataOps AI Assistant: in-browser engine copied from the repo (frontend/src/demo), unchanged apart from removing the artificial delay */
+const DOPS=(()=>{
+// Generated from sample_documents/ for the in-browser demo. Do not edit by hand.
+const SAMPLE_DOCUMENTS = [
+ {
+  "filename": "data_quality_checklist.pdf",
+  "file_type": "pdf",
+  "size_bytes": 3087,
+  "pages": [
+   {
+    "page": 1,
+    "text": "# Data Quality Checklist for New Pipelines\n\nUse this checklist before a new pipeline goes to production. Every item should be checked by the\ndeveloper and reviewed by a second engineer.\n\n\n# Completeness\n\nCompare row counts between source and target after each load. A difference of more than 1\npercent must raise an alert. Check that mandatory columns contain no null values.\n\n\n# Uniqueness\n\nEvery table must have a primary key. Add a dbt unique test and a not_null test on the primary key\ncolumn of every staging and mart model.\n\n\n# Freshness\n\nConfigure dbt source freshness with warn_after of 12 hours and error_after of 24 hours for daily\nsources. Freshness checks should run before the main dbt build."
+   },
+   {
+    "page": 2,
+    "text": "# Validity\n\nUse accepted_values tests for status columns (for example order status must be one of placed,\nshipped, completed, returned). Use relationships tests to make sure foreign keys exist in the parent\ntable.\n\n\n# Monitoring and ownership\n\nEach pipeline must have a named owner, an alert channel, and a runbook link. Failed data quality\nchecks block downstream models from running.\n\n\n# Sign-off\n\nThe pipeline can be promoted to production only when all checks pass in the staging environment\nfor three consecutive days."
+   }
+  ]
+ },
+ {
+  "filename": "data_warehouse_layers.md",
+  "file_type": "md",
+  "size_bytes": 1741,
+  "pages": [
+   {
+    "page": null,
+    "text": "# Data Warehouse Layers: Raw, Staging, Intermediate, Marts\n\nOur warehouse is organised in layers. Each layer has one job, which keeps transformations easy to\nunderstand, test and debug.\n\n## Raw layer\n\nData loaded as-is from source systems (databases, APIs, files). No business logic is applied.\nThe raw layer is the \"source of truth\" copy and makes it possible to rebuild everything downstream.\n\n## Staging layer\n\nThe **purpose of the staging layer** is to clean and standardize raw data **one source table at a\ntime**, so that every downstream model starts from consistent, well-named data. Typical staging\nwork:\n\n- Renaming columns to a consistent naming convention (e.g. `snake_case`, `customer_id`).\n- Casting data types (strings to dates, cents to decimal amounts).\n- Basic cleaning: trimming whitespace, standardizing booleans and null values.\n- Deduplicating records from the source.\n\nStaging models do **not** join different sources or apply business rules. In dbt they are usually\nnamed `stg_<source>__<table>` and materialized as views.\n\n## Intermediate layer\n\nIntermediate models join and reshape staging models to prepare reusable building blocks, for\nexample combining orders with payments. They are not exposed to business users.\n\n## Marts layer\n\nMarts contain business-ready **fact** and **dimension** tables (for example `fct_orders`,\n`dim_customers`) used by dashboards and analysts. They are usually materialized as tables or\nincremental models for performance.\n\n## Why layers matter\n\n- **Debugging**: when a number is wrong, you can check each layer in order.\n- **Reuse**: many marts can build on the same staging models.\n- **Testing**: tests can be added at each layer (e.g. unique and not_null on staging primary keys).\n"
+   }
+  ]
+ },
+ {
+  "filename": "dbt_incremental_models.md",
+  "file_type": "md",
+  "size_bytes": 2219,
+  "pages": [
+   {
+    "page": null,
+    "text": "# dbt Incremental Models – Team Guide\n\n## What is an incremental model?\n\nAn incremental model is a dbt model that, after its first run, only processes **new or changed\nrows** instead of rebuilding the entire table. On the first run (or with `--full-refresh`) dbt\nbuilds the whole table. On later runs dbt inserts or merges only the rows selected by the\nincremental filter. This makes large fact tables much faster and cheaper to build.\n\n## How to configure one\n\nSet the materialization in the model's config block:\n\n```sql\n{{ config(\n    materialized = 'incremental',\n    unique_key   = 'order_id',\n    incremental_strategy = 'merge'\n) }}\n```\n\n- `materialized='incremental'` turns the model into an incremental model.\n- `unique_key` tells dbt which column identifies a row, so updated rows are merged instead of duplicated.\n- `incremental_strategy` controls how new data is applied. On Snowflake the default is `merge`;\n  other options include `append`, `delete+insert` and `insert_overwrite` (adapter dependent).\n\n## The is_incremental() macro\n\nInside the model, wrap the filter for new rows in `is_incremental()`. The macro returns true only\nwhen the target table already exists, the model is materialized as incremental, and the run is not\na full refresh.\n\n```sql\nselect * from {{ ref('stg_orders') }}\n{% if is_incremental() %}\n  where updated_at > (select max(updated_at) from {{ this }})\n{% endif %}\n```\n\n`{{ this }}` refers to the existing target table in the warehouse.\n\n## When to use incremental models\n\n- Event or log tables with millions of rows that grow every day.\n- Fact tables where only recent data changes.\n- When a full rebuild takes too long or costs too many warehouse credits.\n\nAvoid incremental models for small tables – a simple `table` materialization is easier to maintain.\n\n## Common problems\n\n- **Duplicates**: usually caused by a missing or non-unique `unique_key`.\n- **Missed late-arriving data**: if records arrive late, filter with a lookback window,\n  e.g. `updated_at > dateadd(day, -3, (select max(updated_at) from {{ this }}))`.\n- **Schema changes**: new columns are ignored by default. Use `on_schema_change='append_new_columns'`\n  or run `dbt run --full-refresh -s model_name`.\n"
+   }
+  ]
+ },
+ {
+  "filename": "fct_orders.sql",
+  "file_type": "sql",
+  "size_bytes": 976,
+  "pages": [
+   {
+    "page": null,
+    "text": "-- fct_orders.sql\n-- Mart model: one row per order with payment totals.\n-- Materialized incrementally so only new or updated orders are processed on each run.\n\n{{ config(\n    materialized = 'incremental',\n    unique_key   = 'order_id',\n    incremental_strategy = 'merge',\n    on_schema_change = 'append_new_columns'\n) }}\n\nwith orders as (\n\n    select * from {{ ref('stg_shop__orders') }}\n\n    {% if is_incremental() %}\n      -- 3-day lookback window to catch late-arriving updates\n      where updated_at > dateadd(day, -3, (select max(updated_at) from {{ this }}))\n    {% endif %}\n\n),\n\npayments as (\n\n    select\n        order_id,\n        sum(amount) as total_paid\n    from {{ ref('stg_shop__payments') }}\n    where status = 'success'\n    group by order_id\n\n)\n\nselect\n    orders.order_id,\n    orders.customer_id,\n    orders.order_date,\n    orders.status,\n    coalesce(payments.total_paid, 0) as total_paid,\n    orders.updated_at\nfrom orders\nleft join payments using (order_id)\n"
+   }
+  ]
+ },
+ {
+  "filename": "pipeline_troubleshooting_guide.txt",
+  "file_type": "txt",
+  "size_bytes": 2308,
+  "pages": [
+   {
+    "page": null,
+    "text": "DATA PIPELINE TROUBLESHOOTING GUIDE\n===================================\n\nUse this runbook when a scheduled data pipeline fails or produces wrong data.\n\nSTEP 1 - CHECK THE ORCHESTRATOR\nOpen the orchestrator (for example Airflow) and find the failed run. Note which task failed,\nthe start time, and the error message in the task log. Check whether upstream tasks succeeded.\n\nSTEP 2 - CLASSIFY THE FAILURE\nMost failures fall into one of these groups:\n  - Source issues: the source system was down, files arrived late, or credentials expired.\n  - Schema changes: a column was renamed, removed or changed type in the source.\n  - Data quality issues: nulls in a NOT NULL column, duplicates in a primary key,\n    or a failed dbt test (unique, not_null, accepted_values, relationships).\n  - Resource issues: warehouse timeout, out-of-memory, or query queueing.\n  - Code issues: a recent deployment introduced a SQL or Python bug.\n\nSTEP 3 - REPRODUCE AND FIX\nRe-run the failed task in a development environment with the same inputs.\nFor dbt failures, run \"dbt build --select model_name\" and read the compiled SQL in the target/ folder.\nFor schema changes, update the staging model and any downstream tests.\nFor resource issues, check query history for long-running queries and consider a larger warehouse\nor adding filters / clustering.\n\nSTEP 4 - BACKFILL\nAfter the fix, backfill the missed time window. Make sure the pipeline is idempotent:\nrunning it twice for the same window must not create duplicates. Incremental models with a\nunique_key and merge strategy help with this.\n\nSTEP 5 - PREVENT RECURRENCE\n  - Add a dbt test or data quality check that would have caught the issue.\n  - Add alerting (Slack or email) on task failure and on freshness checks (dbt source freshness).\n  - Write a short post-incident note: what failed, impact, root cause, fix, follow-up actions.\n\nCOMMON QUICK CHECKS\n  - Did credentials or API tokens expire?\n  - Is the source file present and complete (row counts compared with yesterday)?\n  - Are there locks or long-running transactions on the target table?\n  - Was a Snowflake task left suspended after a deployment?\n\nESCALATION\nIf the issue affects a business-critical dashboard and cannot be fixed within 2 hours,\nnotify the data platform on-call engineer and the dashboard owner.\n"
+   }
+  ]
+ },
+ {
+  "filename": "snowflake_streams_and_tasks.md",
+  "file_type": "md",
+  "size_bytes": 2393,
+  "pages": [
+   {
+    "page": null,
+    "text": "# Snowflake Streams and Tasks – Internal Notes\n\n## Streams\n\nA **stream** is a Snowflake object that records **change data capture (CDC)** information for a\ntable: the rows that were inserted, updated or deleted since the stream was last consumed.\nA stream does not copy the data. It stores an offset (a point in the table's version history) and\nreturns the changes between that offset and the current table version.\n\nEach row returned by a stream includes extra metadata columns:\n\n- `METADATA$ACTION` – `INSERT` or `DELETE` (an update appears as a DELETE plus an INSERT).\n- `METADATA$ISUPDATE` – `TRUE` when the row is part of an update.\n- `METADATA$ROW_ID` – a unique, stable id for the row.\n\n```sql\ncreate or replace stream raw_orders_stream on table raw.orders;\n```\n\nWhen a DML statement (for example `INSERT INTO ... SELECT FROM raw_orders_stream`) consumes the\nstream inside a committed transaction, the offset moves forward and those changes are no longer\nreturned.\n\nStream types: **standard** (inserts, updates, deletes), **append-only** (inserts only, cheaper,\ngood for staging tables that only receive new rows) and **insert-only** (for external tables).\n\nA stream can become **stale** if it is not consumed within the table's data retention period.\nA stale stream must be recreated.\n\n## Tasks\n\nA **task** runs a SQL statement or stored procedure on a schedule (CRON or interval) or after\nanother task finishes. Tasks can be chained into a **task graph (DAG)** with a root task.\n\n```sql\ncreate or replace task load_orders_task\n  warehouse = transform_wh\n  schedule  = '5 minute'\nwhen\n  system$stream_has_data('raw_orders_stream')\nas\n  insert into analytics.orders select * from raw_orders_stream;\n\nalter task load_orders_task resume;   -- tasks are created suspended\n```\n\n## Streams + Tasks together\n\nCombining a stream with a task creates a simple continuous ELT pipeline: the stream captures the\nchanges, and the task periodically processes them. The `WHEN system$stream_has_data(...)`\ncondition skips the run when there are no changes, which saves warehouse credits.\n\n## Monitoring\n\n- `show tasks;` – lists tasks and their state (started/suspended).\n- `select * from table(information_schema.task_history()) order by scheduled_time desc;`\n  shows recent runs, errors and durations.\n- Remember: a newly created task is **suspended** until you run `alter task ... resume`.\n"
+   }
+  ]
+ }
+];
+
+// demoBackend.js - an in-browser stand-in for the FastAPI backend, used by the
+// live demo on GitHub Pages (no server, no API key).
+//
+// It mirrors the real LangGraph workflow step by step:
+//   understand_query -> retrieve_documents -> generate_answer -> evaluate_answer
+//          ^                                                        |
+//          |------------- refine_query (1 retry) <-------------------|
+//                                                                    v
+//                                                             final_response
+//
+// What is different from the real backend (and why):
+//   * Embeddings  -> TF-IDF cosine similarity (no embedding API in the browser)
+//   * Generation  -> extractive: the best-matching sentences, each cited [n]
+//   * LLM judge   -> a deterministic check of how much of the question the
+//                    cited sentences cover
+// The response JSON has exactly the same shape as the real /chat endpoint.
+
+const CHUNK_SIZE = 1000;
+const CHUNK_OVERLAP = 150;
+const TOP_K = 4;
+const MAX_ATTEMPTS = 2;
+const MIN_COVERAGE = 0.5;
+
+const INSUFFICIENT_MESSAGE =
+  "The uploaded documents do not contain enough information to answer this question. " +
+  "Try rephrasing it, or upload a document that covers this topic.";
+const NO_DOCUMENTS_MESSAGE = "No documents have been uploaded yet. Upload a PDF, TXT, Markdown or SQL file first.";
+
+const STOP = new Set(
+  ("a an the is are was were be been of to in on for and or with by as at from it this that these those what which who how why " +
+    "when where do does did can could should would will i you we they my your our their me us explain tell describe about " +
+    "please give show list there use used using into than then also any some more most such its it's not no yes")
+    .split(" ")
+);
+
+// Small domain synonym map used by the retry step to broaden the search.
+const SYNONYMS = {
+  fail: ["error", "failure", "troubleshoot", "debug"],
+  failed: ["error", "failure", "troubleshoot"],
+  troubleshoot: ["error", "debug", "failure", "fix"],
+  broken: ["error", "failure"],
+  slow: ["performance", "warehouse", "timeout"],
+  incremental: ["is_incremental", "merge", "unique_key"],
+  staging: ["stg", "layer", "raw", "clean"],
+  layer: ["staging", "marts", "intermediate"],
+  stream: ["streams", "change", "cdc"],
+  task: ["tasks", "schedule"],
+  quality: ["test", "tests", "checklist", "null", "unique"],
+  test: ["tests", "unique", "not_null", "accepted_values"],
+  freshness: ["warn_after", "error_after", "source"],
+  duplicate: ["unique", "primary", "key"],
+};
+
+const tokenize = (text) =>
+  (text.toLowerCase().match(/[a-z0-9_]+/g) || [])
+    .map((w) => (w.length > 4 && w.endsWith("s") && !w.endsWith("ss") ? w.slice(0, -1) : w))
+    .filter((w) => w.length > 1 && !STOP.has(w));
+
+// ------------------------------------------------------------------ store
+let documents = [];   // DocumentInfo-shaped records
+let chunks = [];      // { content, document_id, document_name, page, chunk_index, tokens }
+let idf = new Map();
+let seeded = false;
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+function splitText(text) {
+  // Simplified RecursiveCharacterTextSplitter: paragraphs first, then hard split.
+  const parts = [];
+  let current = "";
+  for (const para of text.split(/\n{2,}/)) {
+    if ((current + "\n\n" + para).length <= CHUNK_SIZE) {
+      current = current ? `${current}\n\n${para}` : para;
+    } else {
+      if (current) parts.push(current);
+      if (para.length <= CHUNK_SIZE) current = para;
+      else {
+        for (let i = 0; i < para.length; i += CHUNK_SIZE - CHUNK_OVERLAP) parts.push(para.slice(i, i + CHUNK_SIZE));
+        current = "";
+      }
+    }
+  }
+  if (current) parts.push(current);
+  // carry a small overlap between neighbouring chunks
+  // Carry a small overlap between neighbouring chunks, starting at a line or sentence boundary.
+  const overlapOf = (prev) => {
+    const tail = prev.slice(-CHUNK_OVERLAP);
+    const cut = tail.search(/(?<=[.!?])\s|\n/);
+    return cut >= 0 ? tail.slice(cut).trim() : "";
+  };
+  return parts.map((p, i) => (i > 0 && overlapOf(parts[i - 1]) ? overlapOf(parts[i - 1]) + "\n\n" + p : p)).filter((p) => p.trim());
+}
+
+function rebuildIndex() {
+  const df = new Map();
+  for (const c of chunks) for (const t of new Set(c.tokens)) df.set(t, (df.get(t) || 0) + 1);
+  idf = new Map([...df].map(([t, n]) => [t, Math.log(1 + chunks.length / n)]));
+}
+
+function vector(tokens) {
+  const tf = new Map();
+  for (const t of tokens) tf.set(t, (tf.get(t) || 0) + 1);
+  const v = new Map();
+  let norm = 0;
+  for (const [t, n] of tf) {
+    const w = (1 + Math.log(n)) * (idf.get(t) || 0);
+    if (w) { v.set(t, w); norm += w * w; }
+  }
+  return { v, norm: Math.sqrt(norm) || 1 };
+}
+
+function cosine(a, b) {
+  let dot = 0;
+  for (const [t, w] of a.v) if (b.v.has(t)) dot += w * b.v.get(t);
+  return dot / (a.norm * b.norm);
+}
+
+function ingest(filename, pages, sizeBytes) {
+  const id = `demo-${Math.random().toString(36).slice(2, 10)}`;
+  let index = 0;
+  for (const { page, text } of pages) {
+    for (const content of splitText(text)) {
+      chunks.push({ content, document_id: id, document_name: filename, page, chunk_index: index++, tokens: tokenize(content) });
+    }
+  }
+  const record = {
+    id,
+    filename,
+    file_type: filename.split(".").pop().toLowerCase(),
+    size_bytes: sizeBytes,
+    num_chunks: index,
+    uploaded_at: new Date().toISOString(),
+  };
+  documents.push(record);
+  rebuildIndex();
+  return record;
+}
+
+function seed() {
+  if (seeded) return;
+  seeded = true;
+  for (const d of SAMPLE_DOCUMENTS) ingest(d.filename, d.pages, d.size_bytes);
+}
+
+// ------------------------------------------------------------------ agent nodes
+function understandQuery(question) {
+  const intent = /\b(summar|overview)/i.test(question) ? "summary" : "question";
+  return { intent, search_query: tokenize(question).join(" ") || question };
+}
+
+function retrieve(state) {
+  const k = TOP_K * state.attempt;
+  const pool = chunks.filter((c) => !state.document_ids || state.document_ids.includes(c.document_id));
+  if (state.intent === "summary") {
+    return pool.filter((c) => c.chunk_index === 0).slice(0, TOP_K * 2).map((c) => ({ ...c, score: 1 }));
+  }
+  const q = vector(tokenize(state.search_query));
+  return pool
+    .map((c) => ({ ...c, score: Math.round(cosine(q, vector(c.tokens)) * 1000) / 1000 }))
+    .filter((c) => c.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, k);
+}
+
+function sentencesOf(text) {
+  // Re-join hard-wrapped lines, keep list items / headings as their own units,
+  // then split into sentences. Headings and titles are not used as answers.
+  const units = [];
+  for (const para of text.replace(/```[\s\S]*?```/g, " ").split(/\n\s*\n/)) {
+    let buf = "";
+    for (const raw of para.split("\n")) {
+      const line = raw.trim();
+      if (!line) continue;
+      if (/^#/.test(line)) { if (buf) units.push(buf); buf = ""; continue; } // heading
+      if (/^([-*]|\d+[.)])\s+/.test(line)) { if (buf) units.push(buf); buf = line.replace(/^([-*]|\d+[.)])\s+/, ""); continue; }
+      buf = buf ? `${buf} ${line}` : line;
+    }
+    if (buf) units.push(buf);
+  }
+  return units
+    .flatMap((u) => u.split(/(?<=[.!?])\s+(?=[A-Z`*"(])/))
+    .map((s) => s.trim().replace(/^[A-Z0-9 \-–:]{8,}\s(?=[A-Z][a-z])/, ""))
+    .map((s) => ((s.match(/\*\*/g) || []).length % 2 ? s.replace(/\*\*/g, "") : s))
+    .filter((s) => s.length > 30 && /[a-z]/.test(s) && (/[.!?:)]$/.test(s) || s.length > 80) && s !== s.toUpperCase());
+}
+
+function generate(state, retrieved) {
+  if (!retrieved.length) return { answer: null, used: [] };
+  const qTerms = new Set(tokenize(state.question).concat(tokenize(state.search_query)));
+  const scored = [];
+  retrieved.forEach((c, i) => {
+    for (const s of sentencesOf(c.content)) {
+      const hits = tokenize(s).filter((t) => qTerms.has(t));
+      if (state.intent === "summary" || hits.length) scored.push({ s, ref: i + 1, hits: new Set(hits), score: hits.length + c.score });
+    }
+  });
+  scored.sort((a, b) => b.score - a.score);
+  const picked = [];
+  const seen = new Set();
+  for (const x of scored) {
+    if (seen.has(x.s)) continue;
+    seen.add(x.s);
+    picked.push(x);
+    if (picked.length >= (state.intent === "summary" ? 5 : 4)) break;
+  }
+  if (!picked.length) return { answer: null, used: [] };
+  const lines = picked.map((x) => `- ${x.s} [${x.ref}]`);
+  const lead = state.intent === "summary" ? "Here is a summary of the documents:" : "Based on the documents:";
+  return { answer: `${lead}\n${lines.join("\n")}`, used: picked };
+}
+
+function evaluate(state, retrieved, gen) {
+  const retrieval_relevance = retrieved.length
+    ? Math.round((retrieved.reduce((s, c) => s + c.score, 0) / retrieved.length) * 1000) / 1000
+    : 0;
+  if (!gen.answer) {
+    return { retrieval_relevance, answer_relevant: false, grounded: false, groundedness_score: 0, passed: false,
+      reason: retrieved.length ? "No sentence in the retrieved chunks addresses the question." : "No relevant chunks found." };
+  }
+  const q = new Set(tokenize(state.question));
+  const covered = new Set();
+  gen.used.forEach((u) => u.hits.forEach((t) => q.has(t) && covered.add(t)));
+  const coverage = state.intent === "summary" ? 1 : q.size ? covered.size / q.size : 0;
+  const passed = coverage >= MIN_COVERAGE;
+  return {
+    retrieval_relevance,
+    answer_relevant: passed,
+    grounded: true, // every sentence is quoted from a retrieved chunk
+    groundedness_score: Math.round(Math.min(1, 0.55 + coverage * 0.45) * 100) / 100,
+    passed,
+    reason: passed
+      ? `Every sentence is quoted from a cited chunk; the answer covers ${Math.round(coverage * 100)}% of the question's key terms.`
+      : `The cited sentences cover only ${Math.round(coverage * 100)}% of the question's key terms.`,
+  };
+}
+
+function refine(state) {
+  const extra = tokenize(state.question).flatMap((t) => SYNONYMS[t] || []);
+  return { ...state, attempt: state.attempt + 1, intent: "question", search_query: [state.search_query, ...extra].join(" ") };
+}
+
+// ------------------------------------------------------------------ API (same shapes as FastAPI)
+async function getHealth() {
+  seed();
+  return { status: "ok", llm_provider: "demo", chat_model: "in-browser extractive RAG", embedding_model: "TF-IDF",
+    api_key_configured: true, documents: documents.length, demo: true };
+}
+
+async function listDocuments() {
+  seed();
+  return documents.map(({ ...d }) => d);
+}
+
+async function uploadDocument(file) {
+  seed();
+  await sleep(500);
+  const ext = file.name.split(".").pop().toLowerCase();
+  if (ext === "pdf") throw new Error("PDF upload needs the full backend. In the live demo, upload a .md, .txt or .sql file.");
+  if (!["md", "txt", "sql"].includes(ext)) throw new Error(`Unsupported file type '.${ext}'. Use PDF, TXT, Markdown or SQL.`);
+  if (file.size > 2 * 1024 * 1024) throw new Error("The live demo accepts files up to 2 MB.");
+  const text = await file.text();
+  if (!text.trim()) throw new Error("The uploaded file is empty.");
+  const record = ingest(file.name, [{ page: null, text }], file.size);
+  return { message: `'${record.filename}' processed into ${record.num_chunks} chunks.`, document: record };
+}
+
+async function deleteDocument(documentId) {
+  seed();
+  const before = documents.length;
+  documents = documents.filter((d) => d.id !== documentId);
+  chunks = chunks.filter((c) => c.document_id !== documentId);
+  rebuildIndex();
+  if (documents.length === before) throw new Error("Document not found.");
+  return { message: "Document deleted.", document_id: documentId };
+}
+
+async function askQuestion(question, documentIds = []) {
+  seed();
+  question = question.trim();
+  if (!question) throw new Error("Question must not be empty.");
+  if (!documents.length) {
+    return { answer: NO_DOCUMENTS_MESSAGE, sources: [], insufficient_information: true, attempts: 0, search_query: question, evaluation: null };
+  }
+
+  let state = { question, document_ids: documentIds.length ? documentIds : null, attempt: 1, ...understandQuery(question) };
+  let retrieved, gen, evaluation;
+  for (;;) {
+    retrieved = retrieve(state);
+    gen = generate(state, retrieved);
+    evaluation = evaluate(state, retrieved, gen);
+    if (evaluation.passed || state.attempt >= MAX_ATTEMPTS || !retrieved.length) break;
+    state = refine(state);
+  }
+
+  const sources = retrieved.map((c, i) => ({
+    ref: i + 1,
+    document_id: c.document_id,
+    document_name: c.document_name,
+    page: c.page,
+    chunk_index: c.chunk_index,
+    relevance_score: c.score,
+    snippet: c.content.slice(0, 300) + (c.content.length > 300 ? "..." : ""),
+  }));
+  return {
+    answer: evaluation.passed ? gen.answer : INSUFFICIENT_MESSAGE,
+    sources,
+    insufficient_information: !evaluation.passed,
+    attempts: state.attempt,
+    search_query: state.search_query,
+    evaluation,
+  };
+}
+
+/** Test helper: start again from the sample documents. */
+function _resetDemo() {
+  documents = []; chunks = []; idf = new Map(); seeded = false;
+}
+
+return {askQuestion,listDocuments,DATASET:[{"id": "q01", "question": "What is a DBT incremental model?", "expected_source": "dbt_incremental_models.md", "answerable": true}, {"id": "q02", "question": "What does the is_incremental() macro do?", "expected_source": "dbt_incremental_models.md", "answerable": true}, {"id": "q03", "question": "Explain Snowflake Streams and Tasks.", "expected_source": "snowflake_streams_and_tasks.md", "answerable": true}, {"id": "q04", "question": "Why is my newly created Snowflake task not running?", "expected_source": "snowflake_streams_and_tasks.md", "answerable": true}, {"id": "q05", "question": "How can I troubleshoot a failed data pipeline?", "expected_source": "pipeline_troubleshooting_guide.txt", "answerable": true}, {"id": "q06", "question": "What is the purpose of a staging layer?", "expected_source": "data_warehouse_layers.md", "answerable": true}, {"id": "q07", "question": "Which lookback window does the fct_orders model use for late-arriving data?", "expected_source": "fct_orders.sql", "answerable": true}, {"id": "q08", "question": "What causes duplicates in an incremental model?", "expected_source": "dbt_incremental_models.md", "answerable": true}, {"id": "q11", "question": "What source freshness thresholds should daily sources use?", "expected_source": "data_quality_checklist.pdf", "answerable": true}, {"id": "q09", "question": "How do I configure autoscaling for a Kubernetes cluster?", "expected_source": null, "answerable": false}, {"id": "q10", "question": "What was our company's total revenue in 2024?", "expected_source": null, "answerable": false}]};
+})();
+/* ---------- Data Engineering Copilot: SQL guard console ---------- */
+(()=>{if(!$('#sgSql'))return;
+ // Schema and limits from the repo: sample_data/schema.json, settings.sql_allowed_schemas, settings.sql_max_rows
+ const SCHEMA={'ANALYTICS.FCT_ORDERS':['ORDER_ID','CUSTOMER_ID','ORDER_DATE','STATUS','AMOUNT'],'ANALYTICS.DIM_CUSTOMERS':['CUSTOMER_ID','CUSTOMER_NAME','COUNTRY','CREATED_AT'],'STAGING.STG_PAYMENTS':['PAYMENT_ID','ORDER_ID','PAYMENT_METHOD','AMOUNT']};
+ const ALLOW=['ANALYTICS','STAGING'],MAX=500;
+ const ROWS={'ANALYTICS.FCT_ORDERS':[[1001,1,'2026-11-02','completed','184.50'],[1002,2,'2026-11-03','shipped','92.00'],[1003,1,'2026-11-05','returned','40.25'],[1004,3,'2026-11-06','placed','310.00']],
+  'ANALYTICS.DIM_CUSTOMERS':[[1,'Acme Traders','OM','2025-02-11 09:12'],[2,'Blue Dhow Foods','AE','2025-05-03 14:40'],[3,'Sohar Steelworks','OM','2026-01-19 08:05']],
+  'STAGING.STG_PAYMENTS':[[9001,1001,'card','184.50'],[9002,1002,'bank_transfer','92.00'],[9003,1004,'card','310.00']]};
+ const PRESETS=[['✅ Revenue by customer','SELECT c.CUSTOMER_NAME, SUM(o.AMOUNT) AS REVENUE\nFROM ANALYTICS.FCT_ORDERS o\nJOIN ANALYTICS.DIM_CUSTOMERS c ON c.CUSTOMER_ID = o.CUSTOMER_ID\nGROUP BY c.CUSTOMER_NAME'],
+  ['🧨 Delete returned orders',"DELETE FROM ANALYTICS.FCT_ORDERS WHERE STATUS = 'returned'"],
+  ['🧨 Sneak a DROP after a SELECT','SELECT * FROM ANALYTICS.FCT_ORDERS; DROP TABLE ANALYTICS.FCT_ORDERS'],
+  ['🧨 Read a raw, non-allowlisted schema','SELECT * FROM RAW.SALESFORCE_ACCOUNTS'],
+  ['⚠️ Unqualified table name','SELECT * FROM FCT_ORDERS LIMIT 10'],
+  ['⚠️ Ask for 10,000 rows','SELECT * FROM STAGING.STG_PAYMENTS LIMIT 10000']];
+ $('#sgSchema').innerHTML=Object.entries(SCHEMA).map(([t,c])=>`<div class="sg-tbl"><button data-t="${t}">▸ ${t}</button><div>${c.join(', ')}</div></div>`).join('');
+ $('#sgPresets').innerHTML=PRESETS.map((p,i)=>`<button data-i="${i}">${p[0]}</button>`).join('');
+ const ta=$('#sgSql');
+ $$('#sgSchema button').forEach(b=>b.onclick=()=>{ta.value=`SELECT *\nFROM ${b.dataset.t}`;run()});
+ $$('#sgPresets button').forEach(b=>b.onclick=()=>{$$('#sgPresets button').forEach(x=>x.classList.toggle('on',x===b));ta.value=PRESETS[+b.dataset.i][1];run()});
+ const BLOCK=/\b(INSERT|UPDATE|DELETE|MERGE|DROP|CREATE|ALTER|TRUNCATE|GRANT|REVOKE|COPY|PUT|CALL|USE)\b/i;
+ function guard(sql){const errs=[];const checks={one:true,read:true,dml:true,schema:true,known:true};
+  const clean=sql.replace(/--.*$/gm,'').replace(/\/\*[\s\S]*?\*\//g,'').replace(/'(?:[^']|'')*'/g,"''").trim();
+  if(!clean)return{ok:false,errs:['SQL is empty.'],checks:{one:false,read:null,dml:null,schema:null,known:null}};
+  const stmts=clean.split(';').map(s=>s.trim()).filter(Boolean);
+  if(stmts.length!==1){return{ok:false,errs:['Exactly one statement is allowed.'],checks:{one:false,read:null,dml:null,schema:null,known:null}}}
+  const s=stmts[0];
+  if(!/^(SELECT|WITH)\b/i.test(s)){checks.read=false;errs.push(`Only read-only SELECT queries are allowed (got ${(s.match(/^\w+/)||['?'])[0].toUpperCase()}).`)}
+  const b=s.match(BLOCK);if(b){checks.dml=false;errs.push(`Blocked operation detected: ${b[1].toUpperCase()}.`)}
+  const ctes=new Set([...s.matchAll(/\b(\w+)\s+AS\s*\(/gi)].map(m=>m[1].toUpperCase()));
+  const tables=[...new Set([...s.matchAll(/\b(?:FROM|JOIN)\s+([A-Za-z_][\w.$]*)/gi)].map(m=>m[1].toUpperCase()).filter(t=>!ctes.has(t)))];
+  for(const t of tables){const parts=t.split('.'),schema=parts.length>=2?parts[parts.length-2]:null;
+   if(!schema){checks.schema=false;errs.push(`Table '${t}' must be schema-qualified.`)}else if(!ALLOW.includes(schema)){checks.schema=false;errs.push(`Schema '${schema}' is not on the allowlist.`)}
+   if(!SCHEMA[t]&&!Object.keys(SCHEMA).some(k=>k.endsWith('.'+parts[parts.length-1]))){checks.known=false;errs.push(`Unknown table '${t}' (not found in schema metadata).`)}}
+  if(errs.length)return{ok:false,errs,checks,tables};
+  let safe=s,note='';const lm=s.match(/\bLIMIT\s+(\d+)\s*$/i);
+  if(!lm){safe=s+`\nLIMIT ${MAX}`;note=`LIMIT ${MAX} added (no limit given).`}else if(+lm[1]>MAX){safe=s.replace(/\bLIMIT\s+\d+\s*$/i,`LIMIT ${MAX}`);note=`LIMIT ${lm[1]} capped to ${MAX}.`}else note=`LIMIT ${lm[1]} kept (≤ ${MAX}).`;
+  return{ok:true,safe,note,checks,tables}}
+ const LABELS=[['one','exactly one statement'],['read','read-only SELECT'],['dml','no DML / DDL anywhere'],['schema','schema on allowlist'],['known','table in metadata'],['limit',`row limit ≤ ${MAX}`]];
+ const esc2=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]);
+ function run(){const r=guard(ta.value);const ch={...r.checks,limit:r.ok?true:null};
+  $('#sgChecks').innerHTML=LABELS.map(([k,l])=>ch[k]===null?`<li class="skip">· ${l} (not reached)</li>`:`<li class="${ch[k]?'ok':'no'}">${ch[k]?'✓':'✗'} ${l}</li>`).join('');
+  const v=$('#sgVerdict');v.textContent=r.ok?'PASSED · safe to run':'BLOCKED · nothing sent to Snowflake';v.className='sg-verdict '+(r.ok?'ok':'no');
+  if(!r.ok){$('#sgOut').innerHTML=r.errs.map(e=>`<span class="er">✗ ${esc2(e)}</span>`).join('\n');return}
+  const t=r.tables[0],cols=SCHEMA[t],rows=ROWS[t]||[];
+  $('#sgOut').innerHTML=`<span class="kw">-- rewritten by the guard · ${esc2(r.note)}</span>\n${esc2(r.safe)}\n\n<span class="kw">-- preview of synthetic ${t} (the app runs the safe SQL only after you press Run)</span><table><tr>${cols.map(c=>`<th>${c}</th>`).join('')}</tr>${rows.map(rw=>`<tr>${rw.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table>`}
+ $('#sgRun').onclick=run;ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();run()}});
+ ta.value=PRESETS[0][1];$('#sgPresets button').classList.add('on');run();
+})();
+
+/* ---------- DataOps AI Assistant: live evaluation runner ---------- */
+(()=>{if(!$('#evList')||typeof DOPS==='undefined')return;
+ const DS=DOPS.DATASET;let results={},runningId=0;
+ DOPS.listDocuments().then(d=>{$('#evDocs').innerHTML=d.map(x=>`<span>${x.filename} · <b>${x.num_chunks}</b> chunk${x.num_chunks>1?'s':''}</span>`).join('')});
+ const row=q=>`<li data-id="${q.id}"><span class="id">${q.id}</span><span class="qx">${esc(q.question)}<small>${q.answerable?'expects '+q.expected_source:'not in the docs: should abstain'}</small></span><span class="ev-pill" id="evp-${q.id}">queued</span></li>`;
+ $('#evList').innerHTML=DS.map(row).join('');
+ const bind=()=>$$('#evList li').forEach(li=>li.onclick=()=>{$$('#evList li').forEach(x=>x.classList.toggle('sel',x===li));detail(li.dataset.id)});bind();
+ function judge(q,r){const srcs=r.sources.map(s=>s.document_name);const rank=q.expected_source?srcs.indexOf(q.expected_source)+1:0;
+  const ok=q.answerable===false?r.insufficient_information:(q.answerable===true?(!r.insufficient_information&&rank>0):!r.insufficient_information);return{ok,rank}}
+ function detail(id){const x=results[id];const q=DS.find(d=>d.id===id)||x&&x.q;if(!x){$('#evDetail').innerHTML=`<b>${esc(q.question)}</b>\nNot run yet.`;return}
+  const r=x.r,e=r.evaluation||{};const why=q.answerable===false?(x.ok?'✓ Correctly said the documents don\'t contain the answer.':'✗ Answered a question it should have refused.'):q.answerable===true?(x.ok?`✓ Expected source found at rank ${x.rank}.`:'✗ Expected source not retrieved or answer not supported.'):'Your own question: no expected answer, shown for inspection.';
+  $('#evDetail').innerHTML=`<b>${esc(q.question)}</b>\n${esc(r.answer).slice(0,420)}\n\n${why} · attempts ${r.attempts} · groundedness ${e.groundedness_score??'–'} · sources: ${r.sources.slice(0,3).map(s=>`[${s.ref}] ${s.document_name}`).join(', ')}`}
+ function score(){const done=Object.values(results).filter(x=>x.q.answerable!==undefined);const pass=done.filter(x=>x.ok).length;
+  const ans=done.filter(x=>x.q.answerable===true),hit=ans.filter(x=>x.rank>0).length,un=done.filter(x=>x.q.answerable===false),abs=un.filter(x=>x.r.insufficient_information).length,retr=done.filter(x=>x.r.attempts>1).length;
+  $('#evPass').textContent=`${pass}/${DS.length}`;$('#evArc').style.strokeDashoffset=314.16*(1-pass/DS.length);
+  $('#evHit').textContent=ans.length?`${hit}/${ans.length}`:'–';$('#evAbs').textContent=un.length?`${abs}/${un.length}`:'–';$('#evRetry').textContent=done.length?retr:'–'}
+ async function runOne(q){const p=$('#evp-'+q.id);p.textContent='running';p.className='ev-pill run';
+  const r=await DOPS.askQuestion(q.question);await new Promise(s=>setTimeout(s,RM?0:260));const j=judge(q,r);results[q.id]={q,r,...j};
+  p.textContent=q.answerable===undefined?(r.insufficient_information?'abstained':'answered'):(j.ok?'PASS':'FAIL');p.className='ev-pill '+(q.answerable===undefined?'':j.ok?'pass':'fail');score()}
+ $('#evRun').onclick=async()=>{const my=++runningId;results=Object.fromEntries(Object.entries(results).filter(([,x])=>x.q.answerable===undefined));
+  DS.forEach(q=>{const p=$('#evp-'+q.id);p.textContent='queued';p.className='ev-pill'});score();const t0=performance.now();$('#evRun').disabled=true;
+  for(const q of DS){if(my!==runningId)return;await runOne(q);$('#evClock').textContent=((performance.now()-t0)/1000).toFixed(1)+'s'}
+  $('#evRun').disabled=false;$('#evRun').textContent='↺ Run again';detail(DS[0].id);$('#evList li').classList.add('sel')};
+ let n=0;$('#evAsk').onsubmit=async e=>{e.preventDefault();const v=$('#evQ').value.trim();if(!v)return;$('#evQ').value='';const q={id:'you'+(++n),question:v};
+  $('#evList').insertAdjacentHTML('beforeend',row(q).replace(/<small>.*?<\/small>/,'<small>your question</small>'));bind();$('#evList').scrollTop=1e6;await runOne(q);
+  $$('#evList li').forEach(x=>x.classList.toggle('sel',x.dataset.id===q.id));detail(q.id)};
+})();
+
+/* ---------- HR ATS: pipeline board with role permissions ---------- */
+(()=>{if(!$('#kbBoard'))return;
+ // Stages and roles from the hr-ats README; the move rules are a simplified version of its permission checks
+ const ST=['Applied','Resume Screening','HR Screening','Shortlisted','Assessment','Technical Interview','HR Interview','Final Interview','Selected','Offer Released','Offer Accepted','Hired'];
+ const ROLES={'Super Admin':'Everything, including users, permissions, settings and audit logs.','HR Admin':'Requisitions, approvals, publishing, candidates, interviews, offers, onboarding and reports.','Recruiter':'Assigned vacancies and applications, interviews, notes and the pipeline.','Hiring Manager':'Assigned candidates, interview feedback and decisions.','Interviewer':'Assigned interviews and their own feedback. Read-only on the pipeline.','Candidate':'Only their own profile, applications, documents and offers.'};
+ let role='Recruiter',moves=0;
+ const C=[{id:1,n:'Aisha R.',j:'Backend Engineer',s:0},{id:2,n:'Karthik M.',j:'Data Engineer',s:3},{id:3,n:'Fatma A.',j:'QA Engineer',s:7},{id:4,n:'You (candidate)',j:'Frontend Engineer',s:9,me:1},{id:5,n:'Omar S.',j:'DevOps Engineer',s:5}];
+ const t=()=>new Date().toTimeString().slice(0,8);
+ const log=(m,den)=>{$('#kbLog').insertAdjacentHTML('beforeend',`<li class="${den?'den':''}">${t()} · ${m}</li>`);if(!den){moves++;$('#kbCount').textContent=moves+' move'+(moves===1?'':'s')}};
+ function canMove(c,to){const from=c.s;
+  if(to===from)return'same stage';
+  if(role==='Interviewer')return'Interviewers can only submit feedback on their own interviews.';
+  if(role==='Candidate'){if(!c.me)return'Candidates can only see their own application.';if(from===9&&to===10)return null;return'Candidates can only accept or decline an offer that was sent to them.'}
+  if(ST[to]==='Offer Accepted')return'Only the candidate can accept an offer.';
+  if(ST[to]==='Hired'&&ST[from]!=='Offer Accepted')return'Nobody is hired before they accept the offer.';
+  if(role==='Hiring Manager'&&!(from>=7&&to===8))return'Hiring managers decide at the final stage: Final Interview → Selected.';
+  if(to>from+1&&!['Super Admin','HR Admin'].includes(role))return'Recruiters move one stage at a time.';
+  return null}
+ function move(c,to){const why=canMove(c,to);if(why==='same stage')return;
+  if(why){log(`DENIED ${role}: ${c.n} ${ST[c.s]} → ${ST[to]}. ${why}`,1);return}
+  log(`${role} moved ${c.n}: ${ST[c.s]} → ${ST[to]}`);c.s=to;render()}
+ function render(){$('#kbRoles').innerHTML=Object.keys(ROLES).map(r=>`<button role="radio" aria-checked="${r===role}">${r}</button>`).join('');
+  $$('#kbRoles button').forEach(b=>b.onclick=()=>{role=b.textContent;render()});
+  $('#kbCan').innerHTML=`<b>${role}:</b> ${ROLES[role]}`;
+  const vis=role==='Candidate'?C.filter(c=>c.me):C;
+  $('#kbBoard').innerHTML=ST.map((s,i)=>`<div class="kb-col" data-s="${i}"><h6><span>${s}</span><span>${vis.filter(c=>c.s===i).length}</span></h6>${vis.filter(c=>c.s===i).map(c=>{
+   const nxt=c.s+1<ST.length?canMove(c,c.s+1):'end';const lock=!!nxt&&canMove(c,c.s+1)!==null;
+   const acts=role==='Candidate'&&c.me&&c.s===9?`<button data-a="accept" data-c="${c.id}">✓ Accept offer</button>`:(c.s+1<ST.length?`<button data-a="next" data-c="${c.id}">→ ${ST[c.s+1]}</button>`:'');
+   return`<div class="kb-card ${lock?'lock':''}" draggable="true" data-c="${c.id}"><b>${c.n}</b><small>${c.j}</small><div class="kb-act">${acts}</div></div>`}).join('')}</div>`).join('');
+  $$('#kbBoard .kb-act button').forEach(b=>b.onclick=()=>{const c=C.find(x=>x.id==b.dataset.c);move(c,c.s+1)});
+  $$('#kbBoard .kb-card').forEach(el=>el.addEventListener('dragstart',e=>e.dataTransfer.setData('text/plain',el.dataset.c)));
+  $$('#kbBoard .kb-col').forEach(col=>{col.addEventListener('dragover',e=>{e.preventDefault();col.classList.add('over')});col.addEventListener('dragleave',()=>col.classList.remove('over'));
+   col.addEventListener('drop',e=>{e.preventDefault();col.classList.remove('over');const c=C.find(x=>x.id==e.dataTransfer.getData('text/plain'));if(c)move(c,+col.dataset.s)})})}
+ render();log('Signed in as Recruiter. Drag a card or use its → button.',0);moves=0;$('#kbCount').textContent='0 moves';
+})();
+
+/* ---------- AssessHub: timed mini assessment ---------- */
+(()=>{if(!$('#exPaper'))return;
+ const Q=[{t:'single',q:'1. Where should an assessment\'s deadline be enforced?',o:['In the browser timer','On the server','In the e-mail invitation'],a:[1]},
+  {t:'multi',q:'2. Which help protect passwords? (select all that apply)',o:['BCrypt or Argon2 hashing','Storing them in localStorage','Login rate limiting','Sending them in the URL'],a:[0,2]},
+  {t:'single',q:'3. True or false: switching tabs during a test proves someone cheated.',o:['True','False'],a:[1]}];
+ const DUR=60;let end=0,tick=null,events=0,awayAt=0,ans=Q.map(()=>new Set()),saveT=null,running=false;
+ const tl=m=>$('#exTl').insertAdjacentHTML('beforeend',`<li>${new Date().toTimeString().slice(0,8)} · ${m}</li>`);
+ const ph=()=>{$('#exQs').innerHTML='<div class="ex-ph">Press Start. The deadline is fixed the moment you begin, so pausing or refreshing won\'t give you extra time.</div>'};ph();
+ function draw(review){$('#exQs').innerHTML=Q.map((q,i)=>`<fieldset><legend>${q.q}</legend>${q.o.map((o,j)=>{const ch=ans[i].has(j),right=q.a.includes(j);
+   const cls=review?(right?'right':ch?'wrong':''):'';return`<label class="${cls}"><input type="${q.t==='multi'?'checkbox':'radio'}" name="exq${i}" data-q="${i}" data-o="${j}" ${ch?'checked':''} ${review?'disabled':''}/> ${o}</label>`}).join('')}</fieldset>`).join('');
+  if(!review)$$('#exQs input').forEach(inp=>inp.onchange=()=>{const i=+inp.dataset.q,j=+inp.dataset.o;if(Q[i].t!=='multi')ans[i].clear();inp.checked?ans[i].add(j):ans[i].delete(j);
+   $('#exSave').textContent='saving…';clearTimeout(saveT);saveT=setTimeout(()=>{$('#exSave').textContent='✓ autosaved '+new Date().toTimeString().slice(0,8)},600)})}
+ const fmt=s=>`0${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+ function onHide(){if(!running)return;if(document.hidden||!document.hasFocus()){if(!awayAt){awayAt=performance.now();events++;$('#exFocus').textContent=`👁 ${events} focus event${events>1?'s':''}`;tl('left the test window (logged for human review)')}}else if(awayAt){tl(`came back after ${((performance.now()-awayAt)/1000).toFixed(1)}s`);awayAt=0}}
+ document.addEventListener('visibilitychange',onHide);window.addEventListener('blur',onHide);window.addEventListener('focus',onHide);
+ function start(){ans=Q.map(()=>new Set());events=0;awayAt=0;$('#exTl').innerHTML='';$('#exFocus').textContent='👁 0 focus events';end=Date.now()+DUR*1000;running=true;draw(false);
+  tl(`started · deadline fixed at ${new Date(end).toTimeString().slice(0,8)}`);$('#exSave').textContent='no answers yet';$('#exStart').disabled=true;$('#exSubmit').disabled=false;let warned=false;
+  clearInterval(tick);tick=setInterval(()=>{const left=Math.max(0,Math.ceil((end-Date.now())/1000));$('#exTimer').textContent=fmt(left);$('#exTimer').classList.toggle('warn',left<=10);
+   if(left<=10&&!warned){warned=true;tl('⚠ 10-second warning')}if(left===0)submit(true)},250)}
+ function submit(auto){if(!running)return;running=false;clearInterval(tick);$('#exTimer').classList.remove('warn');
+  const sc=Q.reduce((s,q,i)=>s+(q.a.length===ans[i].size&&q.a.every(x=>ans[i].has(x))?1:0),0);draw(true);
+  tl(auto?'time up · auto-submitted with saved answers':'submitted');tl(`auto-graded: ${sc}/3 · ${events} focus event${events===1?'':'s'} attached for the reviewer`);
+  $('#exQs').insertAdjacentHTML('afterbegin',`<div class="ex-result ${sc>=2?'pass':'fail'}">${sc>=2?'Passed':'Not passed'} · ${sc}/3</div>`);
+  $('#exStart').disabled=false;$('#exStart').textContent='↺ Retake';$('#exSubmit').disabled=true;$('#exSave').textContent='result released'}
+ $('#exStart').onclick=start;$('#exSubmit').onclick=()=>submit(false);
+})();
+
+/* ---------- Portfolio Copilot: live X-ray of this page ---------- */
+(()=>{if(!$('#xrGrid'))return;const t0=performance.now();
+ const kb=(n)=>n>1024?(n/1024).toFixed(0)+' KB':n+' B';
+ function draw(){const html=document.documentElement.outerHTML;const js=[...document.scripts].reduce((s,x)=>s+x.textContent.length,0);const css=[...document.querySelectorAll('style')].reduce((s,x)=>s+x.textContent.length,0);
+  const S=[[typeof KB!=='undefined'?KB.length:'–','knowledge chunks the copilot searches'],[$$('section').length,'sections'],[$$('button').length,'buttons wired up'],[$$('svg').length,'inline SVGs'],
+   [kb(js),'hand-written JavaScript'],[kb(css),'CSS, no framework'],[kb(html.length),'DOM size right now'],[Math.round((performance.now()-t0)/1000)+'s','you\'ve spent on this page']];
+  $('#xrGrid').innerHTML=S.map(s=>`<div><b>${s[0]}</b><small>${s[1]}</small></div>`).join('')}
+ draw();setInterval(()=>{if(!document.hidden)draw()},2000);
+ $('#xrBtn').onclick=()=>{const on=document.body.classList.toggle('xray');$('#xrBtn').setAttribute('aria-pressed',on);$('#xrBtn').textContent=on?'◉ X-ray on':'◎ X-ray mode'};
 })();
 
 $('#chatForm').onsubmit=e=>{e.preventDefault();const v=$('#chatInput').value;$('#chatInput').value='';ask(v)};
@@ -1451,6 +2216,96 @@ const CASES=[
    {id:'ci',x:355,y:130,w:150,t:'Jenkins CI',s:'build · deploy',d:'Automated builds and deployments.'}],
    edges:[['ui','api'],['api','db'],['api','llm'],['ui','dash'],['api','ci']]}}
 ];
+/* ---------- case-study demos: a different format per project (synthetic sample data) ---------- */
+const CASE_DEMO={
+ rabt:{label:'▶ Search duel',html:`<div class="lbl">Same query, three retrievers · 10 synthetic records</div>
+  <form class="sd-q" id="sdForm"><input id="sdIn" aria-label="Search supplier records" placeholder="Search suppliers, products, certificates…"/><button class="btn sm pri">Search</button></form>
+  <div class="sd-chips" id="sdChips"></div><div class="sd-cols" id="sdCols"></div>
+  <div class="sd-note" id="sdNote">Why RABT uses hybrid search: keyword search alone misses meaning, and vector search alone misses exact IDs. Pick a query above.</div>`},
+ jsrs:{label:'▶ Contract review',html:`<div class="lbl">LLM contract review · sample contract</div>
+  <div class="ct-doc" id="ctDoc"></div>
+  <div class="ct-row"><button class="btn sm pri" id="ctRun">✦ Extract terms</button><div class="ct-leg"><span><i style="background:var(--coral)"></i>party</span><span><i style="background:var(--sky)"></i>date</span><span><i style="background:#3fb950"></i>value</span><span><i style="background:var(--vio)"></i>obligation</span></div></div>
+  <ul class="ct-list" id="ctOut"></ul>
+  <div class="lbl" style="margin-top:12px">Then route the incoming documents · click each</div><div class="ct-route" id="ctRoute"></div>`},
+ nss:{label:'▶ Apply (EN ⇄ ع)',html:`<div class="lbl">Bilingual application → live dashboard · sample data</div><div class="ns" id="nsWrap"><div class="ns-form" id="nsForm"></div><div class="ns-dash" id="nsDash"></div></div>`}
+};
+function initCaseDemos(){
+ /* RABT: keyword vs toy-semantic vs hybrid (reciprocal rank fusion, k = 60) */
+ if($('#sdCols')){
+  const R=[['CERT-2024-1043','Certificate','ISO 9001 quality management certificate · Wadi Crest Steel · Sohar'],['CERT-2025-0218','Certificate','HACCP food safety certification · Coral Bay Seafood · Muscat'],
+   ['CERT-2025-0877','Certificate','ISO 22000 certificate, renewal pending · Jebel Dairy Co. · Salalah'],['PRD-31120','Product','Seamless carbon steel tubes for oil and gas lines · Wadi Crest Steel'],
+   ['PRD-30455','Product','PVC water piping 110 mm · Gulfline Polymers · Rusayl'],['SUP-00912','Supplier','Gulfline Polymers · plastics manufacturer · Rusayl'],
+   ['SUP-00377','Supplier','Harbour Fabrication Works · structural steel fabrication · Sohar'],['CERT-2023-0566','Certificate','Halal certification, expired March 2025 · Palm Grove Snacks · Nizwa'],
+   ['PRD-28801','Product','Frozen tuna loins, export grade · Coral Bay Seafood'],['SUP-01140','Supplier','Jebel Dairy Co. · milk and yoghurt producer · Salalah']];
+  // toy "embedding": hand-written concept map (stands in for real embeddings, which this page doesn't call)
+  const CON={steel:'metal',metal:'metal',fabrication:'metal',iron:'metal',tubes:'pipe',tube:'pipe',tubing:'pipe',pipes:'pipe',piping:'pipe',pipeline:'pipe',
+   food:'food',seafood:'food',fish:'food',tuna:'food',dairy:'food',milk:'food',yoghurt:'food',snacks:'food',halal:'food',haccp:'safety',safety:'safety',hygiene:'safety','22000':'safety',
+   quality:'quality','9001':'quality',plastic:'plastic',plastics:'plastic',pvc:'plastic',polymers:'plastic',polymer:'plastic',expired:'lapsed',lapsed:'lapsed',invalid:'lapsed',pending:'lapsed',renewal:'lapsed',
+   certificate:'cert',certificates:'cert',certification:'cert',certified:'cert',iso:'cert',supplier:'supplier',suppliers:'supplier',manufacturer:'supplier',producer:'supplier',vendors:'supplier',
+   oil:'energy',gas:'energy',sohar:'north',muscat:'capital',salalah:'south',dhofar:'south'};
+  const tk=s=>s.toLowerCase().match(/[a-z0-9-]+/g)||[];const cv=s=>{const m={};tk(s).forEach(w=>{const c=CON[w];if(c)m[c]=(m[c]||0)+1});return m};
+  const cos=(a,b)=>{let d=0,na=0,nb=0;for(const k in a){na+=a[k]**2;if(b[k])d+=a[k]*b[k]}for(const k in b)nb+=b[k]**2;return d&&d/Math.sqrt(na*nb)};
+  const kw=q=>{const qt=new Set(tk(q));return R.map((r,i)=>({i,s:tk(r[0]+' '+r[2]).filter(w=>qt.has(w)).length})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s)};
+  const sem=q=>{const qv=cv(q);return R.map((r,i)=>({i,s:cos(qv,cv(r[1]+' '+r[2]))})).filter(x=>x.s>.3).sort((a,b)=>b.s-a.s)};
+  const rrf=(a,b)=>{const m={};[a,b].forEach(l=>l.forEach((x,k)=>m[x.i]=(m[x.i]||0)+1/(60+k+1)));return Object.entries(m).map(([i,s])=>({i:+i,s})).sort((x,y)=>y.s-x.s)};
+  const P=[['CERT-2024-1043',['CERT-2024-1043'],'An exact certificate ID: keyword search nails it, while embeddings see an ID as noise. Hybrid keeps it on top.'],
+   ['food safety certificates',['CERT-2025-0218','CERT-2025-0877','CERT-2023-0566'],'Meaning over words: semantic search finds HACCP, ISO 22000 and Halal even though they don\'t say "food safety". Hybrid fuses both lists.'],
+   ['lapsed certificates',['CERT-2023-0566','CERT-2025-0877'],'"Lapsed" appears in no record, so keyword search returns nothing. Semantic search maps it to expired and renewal pending.'],
+   ['metal tubing suppliers in Sohar',['SUP-00377','PRD-31120','CERT-2024-1043'],'Keyword search only matches the word "Sohar", while semantic search ranks metal and pipe records from any city. Hybrid rewards records that score on both, so a steel supplier actually in Sohar comes first.']];
+  $('#sdChips').innerHTML=P.map((p,i)=>`<button data-i="${i}">${p[0]}</button>`).join('');
+  function run(q,tg,note){const a=kw(q),b=sem(q),h=rrf(a,b);const li=(l)=>l.length?l.slice(0,4).map(x=>`<li class="${tg&&tg.includes(R[x.i][0])?'tgt':''}">${R[x.i][2].split(' · ')[0]}<small>${R[x.i][0]} · ${R[x.i][1]}</small></li>`).join(''):'<li class="none">no results</li>';
+   $('#sdCols').innerHTML=`<div class="sd-col"><h6><span>Keyword</span><span>${a.length}</span></h6><ol>${li(a)}</ol></div><div class="sd-col"><h6><span>Semantic</span><span>${b.length}</span></h6><ol>${li(b)}</ol></div><div class="sd-col" style="border-color:var(--acc)"><h6><span>Hybrid · RRF</span><span>${h.length}</span></h6><ol>${li(h)}</ol></div>`;
+   $('#sdNote').innerHTML=(note||'Your query, run through all three. Green bars mark the records the preset expects.')+' <span style="color:var(--dim)">Semantic here is a hand-written concept map, not a real embedding model.</span>'}
+  $$('#sdChips button').forEach(b=>b.onclick=()=>{const p=P[+b.dataset.i];$('#sdIn').value=p[0];run(...p)});
+  $('#sdForm').onsubmit=e=>{e.preventDefault();const v=$('#sdIn').value.trim();if(v)run(v)};
+  $('#sdIn').value=P[3][0];run(...P[3])}
+ /* JSRS: clause highlighter + document router */
+ if($('#ctDoc')){
+  const DOC=`SUPPLY AGREEMENT No. SA-2219 (sample)\nThis agreement is made on 12 January 2026 between Northgate Procurement Office (the Buyer) and Wadi Crest Steel LLC (the Supplier).\n1. The Supplier shall deliver 4,000 metres of seamless carbon steel tubes no later than 30 April 2026.\n2. The contract value is OMR 186,500, payable 40% on delivery and 60% within 30 days of acceptance.\n3. The Supplier must provide a performance bond of 10% of the contract value before 1 February 2026.\n4. Late delivery incurs a penalty of 0.5% of the contract value per week, capped at 10%.\n5. The Buyer shall inspect the goods within 14 days of delivery.\nThis agreement expires on 31 December 2026.`;
+  const e2=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]);
+  $('#ctDoc').innerHTML=e2(DOC).replace(/\n/g,'<br>');
+  const D=/\b\d{1,2} (?:January|February|March|April|May|June|July|August|September|October|November|December) \d{4}\b/g,V=/\bOMR \d{1,3}(?:,\d{3})*(?:\.\d+)?|\b\d+(?:\.\d+)?%|\b\d+ days\b|\b[\d,]+ metres\b/g,PA=/([A-Z][\w.]*(?: [A-Z][\w.]*)*) \(the (Buyer|Supplier)\)/g;
+  $('#ctRun').onclick=()=>{const lines=DOC.split('\n');const dates=[],vals=[],obl=[],parties=[];
+   const html=lines.map(l=>{let h=e2(l);l.replace(PA,(m,n,r)=>parties.push(`${r}: ${n}`));(l.match(D)||[]).forEach(x=>dates.push(x));(l.match(V)||[]).forEach(x=>vals.push(x));
+    h=h.replace(PA,'<mark class="p">$1 (the $2)</mark>').replace(D,'<mark class="d">$&</mark>').replace(V,'<mark class="v">$&</mark>');
+    if(/\b(shall|must)\b/.test(l)){obl.push(l.replace(/^\d+\.\s*/,''));h=`<mark class="o">${h}</mark>`}return h}).join('<br>');
+   $('#ctDoc').innerHTML=html;
+   $('#ctOut').innerHTML=`<li><b>Parties</b> · ${parties.join(' · ')}</li><li><b>Key dates</b> · ${[...new Set(dates)].join(', ')}</li><li><b>Values</b> · ${[...new Set(vals)].join(', ')}</li><li><b>${obl.length} obligations</b> · ${obl.map(o=>o.split(' ').slice(0,9).join(' ')+'…').join(' | ')}</li>
+    <li style="margin-top:6px"><b>Time per contract in production</b> · manual ~30 min → with the review service ~10 min (−67%)<div class="ct-time"><i id="ctBar"></i></div></li>`;
+   requestAnimationFrame(()=>setTimeout(()=>{const b=$('#ctBar');if(b)b.style.width='33%'},60));$('#ctRun').textContent='↺ Re-run'};
+  const Q=[['Registration desk',['commercial','registration','cr']],['Finance',['invoice','vat','payment']],['Contracts',['guarantee','bond','agreement','contract']],['Quality',['iso','certificate','9001','inspection']]];
+  const DOCS=[['CR_scan.pdf','Commercial registration certificate, CR no. 1187…'],['inv_0042.pdf','VAT invoice for 4,000 m steel tubes, payment due…'],['BG-7781.pdf','Bank guarantee: performance bond for agreement SA-2219…'],['iso_9001.jpg','ISO 9001 certificate, scope: steel pipes…'],['scan_0193.pdf','(blurred scan, almost no readable text)']];
+  $('#ctRoute').innerHTML=DOCS.map((d,i)=>`<button data-i="${i}">📄 ${d[0]}<small>${d[1]}</small></button>`).join('');
+  $$('#ctRoute button').forEach(b=>b.onclick=()=>{const d=DOCS[+b.dataset.i],w=d[1].toLowerCase().match(/[a-z0-9]+/g)||[];
+   const sc=Q.map(([q,k])=>[q,w.filter(x=>k.includes(x)).length]).sort((a,c)=>c[1]-a[1]);const tot=sc.reduce((s,x)=>s+x[1],0),conf=tot?sc[0][1]/tot:0;
+   const man=!sc[0][1]||conf<.6;b.classList.add(man?'man':'done');b.querySelector('small').innerHTML=man?'→ <b>manual review</b> · not confident enough to auto-route':`→ <b>${sc[0][0]}</b> · confidence ${(conf*100).toFixed(0)}%`});}
+ /* NSS: bilingual wizard feeding a live dashboard */
+ if($('#nsForm')){
+  const T={en:{t:'Apply for a subsidy',s:['Applicant','Subsidy','Review'],name:'Full name',type:'Applicant type',ind:'Individual',biz:'Business',cat:'Category',amt:'Amount requested (OMR)',next:'Next',back:'Back',submit:'Submit',ok:'Application submitted',lang:'العربية',
+    cats:['Agriculture','Fisheries','Small business','Housing'],eName:'Enter your full name (3+ letters).',eAmt:'Amount must be between 50 and 5,000 OMR.',dash:'Applications by category',st:'Status',sts:['Approved','Under review','Returned'],you:'yours'},
+   ar:{t:'تقديم طلب دعم',s:['مقدم الطلب','الدعم','المراجعة'],name:'الاسم الكامل',type:'نوع مقدم الطلب',ind:'فرد',biz:'منشأة',cat:'الفئة',amt:'المبلغ المطلوب (ر.ع.)',next:'التالي',back:'السابق',submit:'إرسال',ok:'تم إرسال الطلب',lang:'English',
+    cats:['الزراعة','الثروة السمكية','المؤسسات الصغيرة','الإسكان'],eName:'أدخل الاسم الكامل (3 أحرف على الأقل).',eAmt:'يجب أن يكون المبلغ بين 50 و5000 ر.ع.',dash:'الطلبات حسب الفئة',st:'الحالة',sts:['مقبول','قيد المراجعة','مُعاد'],you:'طلبك'}};
+  let L='en',step=0,f={name:'',type:'ind',cat:0,amt:''},mine=null;const CNT=[9,6,7,4],STA=[12,9,5];
+  function dash(){const t=T[L],max=Math.max(...CNT),tot=STA.reduce((a,b)=>a+b,0);const SC=['#3fb950','#e3b341','var(--coral)'];
+   $('#nsDash').setAttribute('dir',L==='ar'?'rtl':'ltr');
+   $('#nsDash').innerHTML=`<h6><span>${t.dash}</span><span>${CNT.reduce((a,b)=>a+b,0)}</span></h6>${t.cats.map((c,i)=>`<div class="ns-bar ${mine===i?'you':''}"><span>${c}${mine===i?' · '+t.you:''}</span><div class="t"><i style="width:${CNT[i]/max*100}%"></i></div><b>${CNT[i]}</b></div>`).join('')}
+    <h6 style="margin-top:6px"><span>${t.st}</span><span>${tot}</span></h6><div class="ns-st">${STA.map((n,i)=>`<i style="flex:${n};background:${SC[i]}"></i>`).join('')}</div><div class="ns-leg">${t.sts.map((s,i)=>`<span><i style="background:${SC[i]}"></i>${s} ${STA[i]}</span>`).join('')}</div>`}
+  function form(err){const t=T[L],el=$('#nsForm');el.setAttribute('dir',L==='ar'?'rtl':'ltr');el.setAttribute('lang',L);
+   let body='';if(step===0)body=`<label>${t.name}<input id="nsName" value="${f.name.replace(/"/g,'&quot;')}" autocomplete="off"/></label><label>${t.type}<div class="ns-seg"><button type="button" data-t="ind" class="${f.type==='ind'?'on':''}">${t.ind}</button><button type="button" data-t="biz" class="${f.type==='biz'?'on':''}">${t.biz}</button></div></label>`;
+   else if(step===1)body=`<label>${t.cat}<select id="nsCat">${t.cats.map((c,i)=>`<option value="${i}" ${f.cat==i?'selected':''}>${c}</option>`).join('')}</select></label><label>${t.amt}<input id="nsAmt" inputmode="numeric" value="${f.amt}"/></label>`;
+   else if(step===2)body=`<div class="ns-sum">${t.name}: <b>${f.name.replace(/</g,'&lt;')}</b><br>${t.type}: <b>${f.type==='ind'?t.ind:t.biz}</b><br>${t.cat}: <b>${t.cats[f.cat]}</b><br>${t.amt}: <b>${f.amt}</b></div>`;
+   else body=`<div class="ns-sum" style="font-size:15px">✓ <b>${t.ok}</b><br><span style="color:var(--muted)">#NSS-${String(1000+CNT.reduce((a,b)=>a+b,0)).padStart(5,'0')} · ${t.sts[1]}</span></div>`;
+   el.innerHTML=`<div class="ns-top"><b>${t.t}</b><button type="button" class="ns-lang" id="nsLang">${t.lang}</button></div><div class="ns-steps">${[0,1,2].map(i=>`<i class="${i<=step?'on':''}"></i>`).join('')}</div><small style="color:var(--muted)">${t.s[Math.min(step,2)]}</small>${body}<div class="ns-err">${err||''}</div>
+    <div class="ns-nav">${step>0&&step<3?`<button type="button" class="btn sm" id="nsBack">${t.back}</button>`:'<span></span>'}${step<2?`<button type="button" class="btn sm pri" id="nsNext">${t.next}</button>`:step===2?`<button type="button" class="btn sm pri" id="nsNext">${t.submit}</button>`:`<button type="button" class="btn sm" id="nsNew">＋ ${L==='ar'?'طلب جديد':'New application'}</button>`}</div>`;
+   $('#nsLang').onclick=()=>{L=L==='en'?'ar':'en';form();dash()};
+   $$('#nsForm .ns-seg button').forEach(b=>b.onclick=()=>{f.name=$('#nsName').value;f.type=b.dataset.t;form()});
+   if($('#nsNew'))$('#nsNew').onclick=()=>{step=0;f={name:'',type:'ind',cat:0,amt:''};form()};
+   if($('#nsBack'))$('#nsBack').onclick=()=>{save();step--;form()};
+   if($('#nsNext'))$('#nsNext').onclick=()=>{save();if(step===0&&f.name.trim().length<3)return form(t.eName);if(step===1&&!(+f.amt>=50&&+f.amt<=5000))return form(t.eAmt);
+    if(step===2){CNT[f.cat]++;STA[1]++;mine=f.cat;dash()}step++;form()}}
+  function save(){if($('#nsName'))f.name=$('#nsName').value;if($('#nsCat'))f.cat=+$('#nsCat').value;if($('#nsAmt'))f.amt=$('#nsAmt').value.replace(/[^\d]/g,'')}
+  form();dash()}
+}
 const archSvg=a=>{const H=46,M=Object.fromEntries(a.nodes.map(n=>[n.id,n]));const P=(x,y)=>({cx:x.x+x.w/2,cy:x.y+H/2});
  const path=(A,B)=>{const a1=P(A),b1=P(B);if(Math.abs(a1.cy-b1.cy)<4){const s=a1.cx<b1.cx?1:-1;return`M${a1.cx+s*A.w/2} ${a1.cy} L${b1.cx-s*B.w/2} ${b1.cy}`}
    const s=a1.cy<b1.cy?1:-1;const y1=a1.cy+s*H/2,y2=b1.cy-s*H/2;return`M${a1.cx} ${y1} C${a1.cx} ${(y1+y2)/2} ${b1.cx} ${(y1+y2)/2} ${b1.cx} ${y2}`};
@@ -1460,10 +2315,12 @@ $('#ctabs').innerHTML=CASES.map((c,i)=>`<button class="ctab ${i?'':'on'}" data-c
 $('#cases').innerHTML=CASES.map((c,i)=>`<div class="panel case ${i?'':'on'}" id="case-${c.id}">
  <div class="case-hd"><div><div class="idx">${c.sub}</div><h3 style="margin-top:10px">${c.title}</h3><p>${c.lede}</p></div><div class="case-meta">${c.meta.map(m=>`<div><b class="acc">${m[0]}</b><small>${m[1]}</small></div>`).join('')}</div></div>
  <div class="case-body"><div class="case-col psr"><div><h5>Problem</h5><p>${c.problem}</p></div><div><h5>Approach</h5><ul>${c.approach.map(a=>`<li>${a}</li>`).join('')}</ul></div><div><h5>Result</h5><p>${c.result}</p></div><div class="chips">${c.stack.map(s=>`<b class="chip">${s}</b>`).join('')}</div></div>
- <div class="case-col"><div class="lbl">Architecture · click a node</div><div class="arch-wrap">${archSvg(c.arch)}</div><div class="legend"><span><i style="border-color:var(--vio)"></i>AI component</span><span><i></i>platform</span><span><i style="background:var(--acc);border-color:var(--acc)"></i>data flow</span></div><div class="arch-tip" id="tip-${c.id}"><b>${c.arch.nodes[0].t}</b>${c.arch.nodes[0].d}</div></div></div></div>`).join('');
+ <div class="case-col"><div class="case-tabs" role="tablist"><button class="on" data-v="try">${CASE_DEMO[c.id].label}</button><button data-v="arch">Architecture</button></div><div class="cv" data-v="try">${CASE_DEMO[c.id].html}</div><div class="cv" data-v="arch" hidden><div class="lbl">Architecture · click a node</div><div class="arch-wrap">${archSvg(c.arch)}</div><div class="legend"><span><i style="border-color:var(--vio)"></i>AI component</span><span><i></i>platform</span><span><i style="background:var(--acc);border-color:var(--acc)"></i>data flow</span></div><div class="arch-tip" id="tip-${c.id}"><b>${c.arch.nodes[0].t}</b>${c.arch.nodes[0].d}</div></div></div></div></div>`).join('');
 $$('.ctab').forEach(t=>t.onclick=()=>{$$('.ctab').forEach(x=>x.classList.toggle('on',x===t));$$('.case').forEach(x=>x.classList.toggle('on',x.id==='case-'+t.dataset.c))});
 CASES.forEach(c=>{const sel=n=>{$$(`#case-${c.id} .n`).forEach(x=>x.classList.toggle('on',x===n));const d=c.arch.nodes.find(z=>z.id===n.dataset.id);$('#tip-'+c.id).innerHTML=`<b>${d.t}</b>${d.d}`};
  $$(`#case-${c.id} .n`).forEach(n=>{n.addEventListener('mouseenter',()=>sel(n));n.addEventListener('click',()=>sel(n));n.addEventListener('focus',()=>sel(n))});$(`#case-${c.id} .n`).classList.add('on')});
+$$('.case-tabs button').forEach(b=>b.onclick=()=>{const col=b.closest('.case-col');col.querySelectorAll('.case-tabs button').forEach(x=>x.classList.toggle('on',x===b));col.querySelectorAll('.cv').forEach(v=>v.hidden=v.dataset.v!==b.dataset.v)});
+initCaseDemos();
 
 /* ---------- skills with evidence ---------- */
 const SK={'Agentic & GenAI':['LangGraph','LangChain','AI Agents','Tool Calling','Prompt Engineering','LLM Integration','Summarisation'],
