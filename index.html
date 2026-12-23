@@ -186,15 +186,17 @@ section{position:relative}
 .hud span{color:var(--amber)}.hud i{font-style:normal;margin:0 6px;color:#3a4654}
 #dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .ghostname{position:absolute;top:50%;left:0;transform:translateY(-50%);white-space:nowrap;font-family:var(--display);font-size:24vw;line-height:1;color:transparent;-webkit-text-stroke:1.5px #1d2632;pointer-events:none;will-change:transform}
-#shots .fshot{position:absolute;width:min(250px,20vw);aspect-ratio:2/1;border-radius:12px;background:#1a222d center/cover;box-shadow:0 20px 50px rgba(0,0,0,.7),0 0 0 2px #2a3442;transition:left 1s cubic-bezier(.2,.8,.2,1),top 1s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1),opacity .8s;opacity:0;cursor:none}
-.bigcard{position:absolute;left:5vw;top:50%;width:min(520px,36vw);aspect-ratio:16/10;transform-style:preserve-3d;z-index:3}
+#shots .fshot:hover{filter:none}
+#shots .fshot{position:absolute;width:min(250px,20vw);aspect-ratio:2/1;border-radius:12px;background:#0d1117 center/contain no-repeat;filter:brightness(.82) saturate(.85);box-shadow:0 20px 50px rgba(0,0,0,.7),0 0 0 2px rgba(255,174,26,.55);transition:left 1s cubic-bezier(.2,.8,.2,1),top 1s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1),opacity .8s;opacity:0;cursor:none}
+.bigcard{position:absolute;left:5vw;top:50%;width:min(520px,36vw);aspect-ratio:2/1;transform-style:preserve-3d;z-index:3}
 .bigcard .face,.bigcard .shot{position:absolute;inset:0;border-radius:16px;transition:opacity .45s}
 .bigcard .face{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:linear-gradient(150deg,var(--pc,#3a2a10),#0d1117 85%);box-shadow:0 40px 90px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.08);border:1px solid rgba(255,174,26,.25)}
 .bigcard h4{font-weight:700;font-size:clamp(22px,2.6vw,40px);color:var(--cream);text-shadow:0 0 24px rgba(255,174,26,.35)}
-.bcsub{color:#c9c2b4;margin:6px 0 16px;font-size:14px}
+.bcsub{color:#c9c2b4;margin:4px 0 12px;font-size:14px}
 .bcchips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 .bcchips span{font-size:12px;border:1.5px solid var(--amber);color:var(--cream);padding:4px 11px;border-radius:20px}
-.bigcard .shot{background:#1a222d center/cover;opacity:0;box-shadow:0 40px 90px rgba(0,0,0,.65);border-left:10px solid var(--amber)}
+.bigcard .shot{background:#0d1117 center/contain no-repeat;opacity:0;box-shadow:0 40px 90px rgba(0,0,0,.65),0 0 0 2px var(--amber);overflow:hidden}
+.bigcard .shot::after{content:"";position:absolute;inset:0;border-radius:inherit;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 2px,transparent 2px 4px),linear-gradient(135deg,rgba(255,174,26,.18),transparent 60%)}
 .bigcard.glitch .shot{opacity:1;animation:glitch .6s steps(2) both}.bigcard.glitch .face{opacity:0}
 @keyframes glitch{0%{clip-path:inset(10% 0 60% 0);transform:translate(-14px,0);filter:hue-rotate(90deg) saturate(3)}20%{clip-path:inset(50% 0 20% 0);transform:translate(12px,0);filter:hue-rotate(-60deg) saturate(2)}40%{clip-path:inset(0 0 80% 0);transform:translate(-8px,0)}60%{clip-path:inset(70% 0 0 0);transform:translate(10px,0);filter:invert(.2)}80%{clip-path:inset(30% 0 40% 0);transform:translate(-4px,0)}100%{clip-path:inset(0);transform:none;filter:none}}
 .ptitle{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;z-index:4;width:min(520px,40vw)}
@@ -540,7 +542,7 @@ const work=$('#work');work.style.setProperty('--n',P.length);
 $('#pTot').textContent=pad(P.length);$('#hWork').textContent=pad(P.length);
 P.forEach((p,i)=>{const d=document.createElement('div');d.className='fshot';d.style.backgroundImage=`url(${OG(p.gh)})`;d.setAttribute('data-h','');d.onclick=()=>goSec(work,i,P.length);$('#shots').appendChild(d);
  const a=document.createElement('a');a.href='#';a.setAttribute('data-h','');a.innerHTML=`${pad(i+1)}<em>${p.n}</em>`;a.onclick=e=>{e.preventDefault();goSec(work,i,P.length)};$('#pindex').appendChild(a)});
-const SLOTS=[{x:'1vw',y:'10vh',r:-10,o:1,s:1},{x:'2vw',y:'70vh',r:8,o:1,s:.92},{x:'-30vw',y:'40vh',r:-25,o:0,s:.7}];
+const SLOTS=[{x:'4vw',y:'11vh',r:-8,o:1,s:1},{x:'5vw',y:'70vh',r:7,o:1,s:.92},{x:'-30vw',y:'40vh',r:-25,o:0,s:.7}];
 let curP=-1;
 function showP(i){if(i===curP)return;const first=curP<0;curP=i;const p=P[i];
  $('#pNum').textContent=pad(i+1);const h=$('#pName');h.textContent=p.n;h.classList.remove('swap');void h.offsetWidth;h.classList.add('swap');
